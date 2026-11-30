@@ -48,6 +48,8 @@
   var muted = false;
   var shopTab = 'skins';
   var ENERGY_TICK_MS = 3 * 60 * 1000;
+  var TARGET_PERCENT = 99;
+  var TARGET_RATIO = TARGET_PERCENT / 100;
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function rand(a, b) { return a + Math.random() * (b - a); }
@@ -94,15 +96,15 @@
   ];
 
   var LEVELS = [
-    { name: '暖阳厨房', district: '暖阳之家', time: 58, scene: 'kitchen', shape: 'rect', tint: '#f3bd67', floorA: '#e2bd86', floorB: '#d6aa72', grout: '#a77d51', dirt: '#684a31' },
-    { name: '薄荷浴室', district: '暖阳之家', time: 60, scene: 'bath', shape: 'rect', tint: '#75c9c1', floorA: '#b9ded9', floorB: '#9dcec6', grout: '#6fa9a4', dirt: '#506c63' },
-    { name: '奶油客厅', district: '暖阳之家', time: 62, scene: 'living', shape: 'lshape', tint: '#ddad73', floorA: '#d4b993', floorB: '#c7a77e', grout: '#957358', dirt: '#57453a' },
-    { name: '阳台花房', district: '绿意街区', time: 64, scene: 'garden', shape: 'octagon', tint: '#8fc87a', floorA: '#c9cc9b', floorB: '#b6bf89', grout: '#8da36f', dirt: '#5b573b' },
-    { name: '面包工坊', district: '绿意街区', time: 66, scene: 'bakery', shape: 'gallery', tint: '#e3a15e', floorA: '#e7c99f', floorB: '#d7b486', grout: '#ac8156', dirt: '#745332' },
-    { name: '星星仓库', district: '绿意街区', time: 68, scene: 'warehouse', shape: 'gallery', tint: '#819bb7', floorA: '#adb4b6', floorB: '#969fa2', grout: '#707a7d', dirt: '#4a5152' },
-    { name: '深夜食堂', district: '闪亮广场', time: 70, scene: 'diner', shape: 'lshape', tint: '#d68567', floorA: '#c79f80', floorB: '#b88e70', grout: '#89644f', dirt: '#503c32' },
-    { name: '陶艺教室', district: '闪亮广场', time: 72, scene: 'pottery', shape: 'octagon', tint: '#b99bc7', floorA: '#c7b6ac', floorB: '#b6a49a', grout: '#8c7a73', dirt: '#5c4b45' },
-    { name: '闪亮大厅', district: '闪亮广场', time: 74, scene: 'hall', shape: 'grand', tint: '#e5a85b', floorA: '#e2d4b6', floorB: '#cebf9f', grout: '#9f8d6f', dirt: '#544b3d' }
+    { name: '暖阳厨房', district: '暖阳之家', time: 55, scene: 'kitchen', shape: 'rect', tint: '#f6ca7c', floorA: '#ebc997', floorB: '#dfb780', grout: '#b1895f', dirt: '#684a31' },
+    { name: '薄荷浴室', district: '暖阳之家', time: 57, scene: 'bath', shape: 'rect', tint: '#8bd5ce', floorA: '#c7e5df', floorB: '#acdbd2', grout: '#7bb5af', dirt: '#506c63' },
+    { name: '奶油客厅', district: '暖阳之家', time: 59, scene: 'living', shape: 'lshape', tint: '#e9c18d', floorA: '#dec6a4', floorB: '#cfb28b', grout: '#a27e62', dirt: '#57453a' },
+    { name: '阳台花房', district: '绿意街区', time: 61, scene: 'garden', shape: 'octagon', tint: '#a9da91', floorA: '#d1d7a9', floorB: '#c0ca97', grout: '#96ad7b', dirt: '#5b573b' },
+    { name: '面包工坊', district: '绿意街区', time: 63, scene: 'bakery', shape: 'gallery', tint: '#edb77b', floorA: '#edd3ad', floorB: '#dfbf94', grout: '#b98e63', dirt: '#745332' },
+    { name: '星星仓库', district: '绿意街区', time: 65, scene: 'warehouse', shape: 'gallery', tint: '#9fb5cc', floorA: '#bdc4c7', floorB: '#a7b0b3', grout: '#828c8f', dirt: '#4a5152' },
+    { name: '深夜食堂', district: '闪亮广场', time: 67, scene: 'diner', shape: 'lshape', tint: '#e49b7f', floorA: '#d3ad8f', floorB: '#c29b7e', grout: '#98745d', dirt: '#503c32' },
+    { name: '陶艺教室', district: '闪亮广场', time: 69, scene: 'pottery', shape: 'octagon', tint: '#c9add6', floorA: '#d2c1b7', floorB: '#c2b1a7', grout: '#9a8982', dirt: '#5c4b45' },
+    { name: '闪亮大厅', district: '闪亮广场', time: 71, scene: 'hall', shape: 'grand', tint: '#f0bd73', floorA: '#eadbbd', floorB: '#d9caab', grout: '#ad9b7d', dirt: '#544b3d' }
   ];
 
   var FLOOR_SHAPES = {
@@ -160,6 +162,10 @@
   }
 
   var db = loadSave();
+  function syncHomeLevel() {
+    currentLevel = clamp(Math.max(0, db.unlocked - 1), 0, LEVELS.length - 1);
+  }
+  syncHomeLevel();
   function loadSave() {
     var d = defaultSave();
     try {
@@ -393,7 +399,7 @@
     ctx.lineWidth = 2;
     roundRect(ctx, x + 1, y + 1, w - 2, h - 2, (h - 2) / 2);
     ctx.stroke();
-    label(text, x + w / 2, y + h / 2 + 1, Math.min(h * 0.36, 24), c[2], 'center', 750);
+    label(text, x + w / 2, y + h / 2 + 1, Math.min(h * 0.38, 28), c[2], 'center', 780);
     registerHit(id, x, y, w, h);
   }
   function iconButton(id, x, y, size, glyph) {
@@ -452,6 +458,18 @@
     }
     ctx.restore();
   }
+  function drawCloud(x, y, s, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 0.2 : alpha;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(x, y, s * 0.42, 0, TAU);
+    ctx.arc(x + s * 0.45, y - s * 0.14, s * 0.5, 0, TAU);
+    ctx.arc(x + s * 0.9, y + s * 0.05, s * 0.36, 0, TAU);
+    ctx.rect(x - s * 0.34, y, s * 1.45, s * 0.34);
+    ctx.fill();
+    ctx.restore();
+  }
   function drawPageBase(tint) {
     var grad = ctx.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, tint || '#f3c568');
@@ -469,16 +487,25 @@
     ctx.lineTo(0, 0);
     ctx.closePath();
     ctx.fill();
+    drawCloud(62, 185, 48, 0.20);
+    drawCloud(548, 206, 58, 0.16);
+    ctx.save();
+    ctx.globalAlpha = 0.18;
+    ctx.fillStyle = '#ef8e7f';
+    ctx.font = '28px system-ui, sans-serif';
+    ctx.fillText('♥', 88, 215);
+    ctx.fillText('✦', 645, 338);
+    ctx.restore();
   }
   function drawTopStatus() {
     syncEnergy();
     shadowCard(24, 30, 154, 56, 28, 'rgba(255,251,241,0.94)', 'rgba(90,70,40,0.08)');
     coinIcon(53, 58, 15);
-    label(fmtNum(db.coins), 76, 59, 23, '#57472f', 'left', 800);
+    label(fmtNum(db.coins), 76, 59, 25, '#57472f', 'left', 800);
     shadowCard(188, 30, 170, 56, 28, 'rgba(255,251,241,0.94)', 'rgba(90,70,40,0.08)');
     energyIcon(213, 53, 14);
-    label(db.energy + '/12', 235, 50, 20, '#425c53', 'left', 800);
-    label(energyCountdown(), 235, 72, 10, '#7d9589', 'left', 650);
+    label(db.energy + '/12', 235, 49, 22, '#425c53', 'left', 800);
+    label(energyCountdown(), 235, 73, 12, '#6d8d80', 'left', 680);
     iconButton('sound', 648, 28, 52, muted ? '×' : '♪');
   }
   function drawLogo(y) {
@@ -487,7 +514,7 @@
     ctx.rotate(-0.018);
     strokeLabel('滚净大师', 0, 0, 62, '#435348', 'rgba(255,255,255,0.72)', 'center', 900);
     ctx.restore();
-    label('滚过的地方，都会发光', W / 2, y + 46, 21, '#806b51', 'center', 650);
+    label('滚过的地方，都会发光', W / 2, y + 47, 23, '#806b51', 'center', 680);
   }
 
   function drawMiniRoller(x, y, s, skin) {
@@ -524,12 +551,64 @@
     ctx.moveTo(-s * 0.32, -s * 0.12);
     ctx.lineTo(s * 0.16, -s * 0.12);
     ctx.stroke();
+    ctx.fillStyle = '#3f5b51';
+    ctx.beginPath();
+    ctx.arc(-s * 0.12, -s * 0.045, s * 0.025, 0, TAU);
+    ctx.arc(s * 0.1, -s * 0.045, s * 0.025, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = '#3f5b51';
+    ctx.lineWidth = s * 0.018;
+    ctx.beginPath();
+    ctx.arc(-s * 0.01, s * 0.015, s * 0.06, 0.15, Math.PI - 0.15);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawSoapBuddy(x, y, s, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.translate(x, y);
+    ctx.fillStyle = 'rgba(71,103,91,0.12)';
+    ctx.beginPath();
+    ctx.ellipse(0, s * 0.42, s * 0.42, s * 0.12, 0, 0, TAU);
+    ctx.fill();
+    var grad = ctx.createRadialGradient(-s * 0.2, -s * 0.24, 1, 0, 0, s * 0.48);
+    grad.addColorStop(0, 'rgba(255,255,255,0.98)');
+    grad.addColorStop(0.45, 'rgba(204,246,237,0.92)');
+    grad.addColorStop(1, 'rgba(101,195,180,0.82)');
+    ctx.fillStyle = grad;
+    ctx.strokeStyle = 'rgba(67,145,135,0.72)';
+    ctx.lineWidth = Math.max(2, s * 0.035);
+    ctx.beginPath();
+    ctx.arc(0, 0, s * 0.43, 0, TAU);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.beginPath();
+    ctx.arc(-s * 0.31, -s * 0.3, s * 0.13, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = '#455d55';
+    ctx.beginPath();
+    ctx.arc(-s * 0.13, -s * 0.02, s * 0.035, 0, TAU);
+    ctx.arc(s * 0.13, -s * 0.02, s * 0.035, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = '#455d55';
+    ctx.lineWidth = Math.max(1.5, s * 0.025);
+    ctx.beginPath();
+    ctx.arc(0, s * 0.06, s * 0.1, 0.15, Math.PI - 0.15);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(239,137,127,0.45)';
+    ctx.beginPath();
+    ctx.arc(-s * 0.23, s * 0.1, s * 0.065, 0, TAU);
+    ctx.arc(s * 0.23, s * 0.1, s * 0.065, 0, TAU);
+    ctx.fill();
     ctx.restore();
   }
 
   function drawHome() {
     syncDaily();
     syncEnergy();
+    syncHomeLevel();
     drawPageBase('#efc26f');
     drawTopStatus();
     drawLogo(124);
@@ -553,10 +632,10 @@
     }
     ctx.restore();
 
-    label('今日清洁任务', 62, 258, 20, 'rgba(91,66,42,0.74)', 'left', 750);
-    label('第 ' + (currentLevel + 1) + ' 关', 62, 306, 21, '#6c4e35', 'left', 750);
+    label('今日清洁任务', 62, 258, 22, 'rgba(91,66,42,0.80)', 'left', 780);
+    label('第 ' + (currentLevel + 1) + ' 关', 62, 306, 23, '#6c4e35', 'left', 780);
     label(LEVELS[currentLevel].name, 62, 360, 42, '#473b2f', 'left', 900);
-    label(LEVELS[currentLevel].district + ' · 目标 98.5%', 62, 406, 19, 'rgba(73,56,40,0.72)', 'left', 600);
+    label(LEVELS[currentLevel].district + ' · 目标 ' + TARGET_PERCENT + '%', 62, 406, 21, 'rgba(73,56,40,0.78)', 'left', 650);
 
     ctx.save();
     ctx.translate(530, 350);
@@ -566,6 +645,9 @@
     ctx.fill();
     drawMiniRoller(0, 0, 116, db.skin);
     ctx.restore();
+    drawSoapBuddy(610, 438, 52, 0.95);
+    label('+', 650, 276, 25, 'rgba(255,255,255,0.85)', 'center', 900);
+    label('✦', 466, 292, 18, 'rgba(255,255,255,0.75)', 'center', 900);
 
     pill('start', 62, 458, 276, 66, '开始清洁', 'dark');
     ctx.save();
@@ -573,10 +655,10 @@
     roundRect(ctx, 354, 464, 122, 54, 27);
     ctx.fill();
     ctx.restore();
-    label('消耗', 375, 491, 16, 'rgba(80,57,39,0.68)', 'left', 600);
+    label('消耗', 375, 491, 18, 'rgba(80,57,39,0.72)', 'left', 650);
     energyIcon(423, 489, 12);
-    label('1', 440, 491, 20, '#4f4b39', 'left', 800);
-    label('普通关 ' + LEVELS[currentLevel].time + '秒', 505, 490, 15, 'rgba(80,57,39,0.70)', 'center', 650);
+    label('1', 440, 491, 22, '#4f4b39', 'left', 800);
+    label('普通关 ' + LEVELS[currentLevel].time + '秒', 505, 490, 17, 'rgba(80,57,39,0.74)', 'center', 680);
 
     var cards = [
       { id: 'levels', x: 28, y: 590, w: 322, text: '关卡地图', sub: '已通关 ' + Math.min(LEVELS.length, db.unlocked - 1) + '/' + LEVELS.length, icon: '▦', color: '#c4e8d8', ink: '#326b5f' },
@@ -591,17 +673,17 @@
       ctx.arc(c.x + 66, c.y + 71, 38, 0, TAU);
       ctx.fill();
       label(c.icon, c.x + 66, c.y + 72, 34, c.ink, 'center', 900);
-      label(c.text, c.x + 120, c.y + 54, 24, '#45483f', 'left', 800);
-      fitText(c.sub, 15, c.w - 142, 600);
-      label(c.sub, c.x + 120, c.y + 91, 15, '#8b7863', 'left', 600);
+      label(c.text, c.x + 120, c.y + 54, 25, '#45483f', 'left', 820);
+      fitText(c.sub, 18, c.w - 142, 650);
+      label(c.sub, c.x + 120, c.y + 92, 18, '#7d6e5a', 'left', 650);
       label('›', c.x + c.w - 28, c.y + 72, 32, '#a18d73', 'center', 500);
       registerHit(c.id, c.x, c.y, c.w, 142);
     });
 
-    shadowCard(28, 928, 664, 228, 34, '#3e554b', 'rgba(55,60,43,0.18)');
-    label('闪亮通行证', 62, 967, 17, '#acd9c8', 'left', 750);
+    shadowCard(28, 928, 664, 228, 34, '#50786b', 'rgba(55,60,43,0.18)');
+    label('闪亮通行证', 62, 967, 19, '#d0ebdd', 'left', 750);
     label('今日看 ' + Math.min(3, db.adsToday) + '/3 次激励', 62, 1002, 26, '#ffffff', 'left', 800);
-    label('三连完成再送 300 金币', 62, 1038, 16, 'rgba(228,242,232,0.72)', 'left', 550);
+    label('三连完成再送 300 金币', 62, 1038, 18, 'rgba(233,246,237,0.82)', 'left', 620);
     for (i = 0; i < 3; i++) {
       ctx.fillStyle = i < db.adsToday ? '#f4cf6c' : 'rgba(255,255,255,0.16)';
       ctx.beginPath();
@@ -611,7 +693,7 @@
     }
     pill('shopAd', 62, 1072, 596, 56, db.shopAdCount >= 3 ? '今日广告金币已领取' : '观看广告 · 立即领 80 金币', db.shopAdCount >= 3 ? 'dark' : 'mint');
 
-    label('纯离线 · 无外部请求', W / 2, 1204, 14, 'rgba(100,82,60,0.58)', 'center', 550);
+    label('纯离线 · 无外部请求', W / 2, 1204, 16, 'rgba(100,82,60,0.65)', 'center', 620);
     var dots = ['#ef795f', '#e8b94d', '#76cdb5'];
     for (i = 0; i < 3; i++) {
       ctx.fillStyle = dots[i];
@@ -624,10 +706,10 @@
   function drawBackHeader(titleText, subtitle) {
     drawPageBase('#ddc68f');
     iconButton('home', 26, 32, 58, '‹');
-    label(titleText, 102, 54, 32, '#435047', 'left', 900);
-    label(subtitle, 103, 88, 15, '#8a7459', 'left', 600);
+    label(titleText, 102, 54, 34, '#435047', 'left', 900);
+    label(subtitle, 103, 89, 18, '#816f58', 'left', 650);
     coinIcon(628, 60, 14);
-    label(fmtNum(db.coins), 650, 60, 20, '#584a36', 'left', 800);
+    label(fmtNum(db.coins), 650, 60, 22, '#584a36', 'left', 800);
   }
 
   function drawLevels() {
@@ -642,7 +724,7 @@
       roundRect(ctx, 28, y, 664, 76, 34);
       ctx.fill();
       label((d + 1) + ' · ' + districts[d], 58, y + 37, 24, '#51483d', 'left', 850);
-      label(d === 0 ? '刚刚开始' : (d === 1 ? '渐入佳境' : '终极闪亮'), 648, y + 37, 14, '#7e6d5a', 'right', 650);
+      label(d === 0 ? '刚刚开始' : (d === 1 ? '渐入佳境' : '终极闪亮'), 648, y + 37, 16, '#7e6d5a', 'right', 680);
       for (var j = 0; j < 3; j++) {
         var idx = d * 3 + j;
         var unlocked = idx < db.unlocked;
@@ -663,12 +745,103 @@
           label('★', cx - 27 + s * 27, cy + 37, 18, s < (db.stars[idx] || 0) ? '#c78b28' : 'rgba(104,94,77,0.22)', 'center', 800);
         }
         fitText(LEVELS[idx].name, 16, 176, 700);
-        label(LEVELS[idx].name, cx, y + 260, 16, unlocked ? '#4c4a41' : '#a8a092', 'center', 700);
-        label(LEVELS[idx].shape === 'rect' ? '直场地板' : '异形地图 · ' + (LEVEL_OBSTACLES[idx].length) + '处障碍', cx, y + 286, 11, unlocked ? '#8b7b66' : '#b4aa9a', 'center', 600);
+        label(LEVELS[idx].name, cx, y + 260, 18, unlocked ? '#4c4a41' : '#a8a092', 'center', 720);
+        label(LEVELS[idx].shape === 'rect' ? '直场地板' : '异形地图 · ' + (LEVEL_OBSTACLES[idx].length) + '处障碍', cx, y + 286, 13, unlocked ? '#8b7b66' : '#b4aa9a', 'center', 650);
         if (unlocked) registerHit('level:' + idx, cx - 66, cy - 66, 132, 132);
       }
     }
     pill('home', 152, 1192, 416, 56, '返回首页', 'cream');
+  }
+
+  function drawItemSymbol(key, x, y, size, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = color || '#465b53';
+    ctx.fillStyle = '#fffaf0';
+    ctx.lineWidth = Math.max(2, size * 0.055);
+    if (key === 'solvent') {
+      ctx.fillStyle = '#ffd2bd';
+      roundRect(ctx, -size * 0.2, -size * 0.18, size * 0.4, size * 0.62, size * 0.12);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = '#b96d5f';
+      ctx.beginPath();
+      ctx.moveTo(-size * 0.04, -size * 0.18);
+      ctx.lineTo(-size * 0.04, -size * 0.34);
+      ctx.lineTo(size * 0.18, -size * 0.34);
+      ctx.lineTo(size * 0.18, -size * 0.24);
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(size * 0.08, -size * 0.3, size * 0.09, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = '#f2a47f';
+      ctx.beginPath();
+      ctx.arc(-size * 0.32, -size * 0.3, size * 0.045, 0, TAU);
+      ctx.arc(-size * 0.45, -size * 0.18, size * 0.03, 0, TAU);
+      ctx.fill();
+    } else if (key === 'bubbles') {
+      var bubbles = [[-0.18, 0.08, 0.25], [0.17, -0.1, 0.2], [0.2, 0.24, 0.13]];
+      for (var b = 0; b < bubbles.length; b++) {
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.strokeStyle = '#5ab7a8';
+        ctx.lineWidth = Math.max(1.5, size * 0.04);
+        ctx.beginPath();
+        ctx.arc(size * bubbles[b][0], size * bubbles[b][1], size * bubbles[b][2], 0, TAU);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      ctx.beginPath();
+      ctx.arc(-size * 0.25, 0, size * 0.055, 0, TAU);
+      ctx.fill();
+    } else if (key === 'timer') {
+      ctx.strokeStyle = '#ad7b36';
+      ctx.beginPath();
+      ctx.moveTo(-size * 0.25, -size * 0.34);
+      ctx.lineTo(size * 0.25, -size * 0.34);
+      ctx.lineTo(-size * 0.18, 0);
+      ctx.lineTo(size * 0.18, 0);
+      ctx.lineTo(size * 0.25, size * 0.34);
+      ctx.lineTo(-size * 0.25, size * 0.34);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.fillStyle = '#f6d467';
+      ctx.beginPath();
+      ctx.moveTo(-size * 0.17, -size * 0.25);
+      ctx.lineTo(size * 0.12, 0);
+      ctx.lineTo(-size * 0.12, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#ffe69a';
+      ctx.beginPath();
+      ctx.moveTo(-size * 0.13, size * 0.25);
+      ctx.lineTo(size * 0.13, size * 0.25);
+      ctx.lineTo(0, size * 0.08);
+      ctx.closePath();
+      ctx.fill();
+    } else if (key === 'towel') {
+      ctx.fillStyle = '#dcecf7';
+      roundRect(ctx, -size * 0.33, -size * 0.2, size * 0.66, size * 0.54, size * 0.1);
+      ctx.fill();
+      ctx.strokeStyle = '#6794b0';
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(103,148,176,0.58)';
+      ctx.lineWidth = Math.max(1.5, size * 0.032);
+      for (var l = 0; l < 3; l++) {
+        ctx.beginPath();
+        ctx.moveTo(-size * 0.25, size * (-0.08 + l * 0.12));
+        ctx.lineTo(size * 0.23, size * (-0.08 + l * 0.12));
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-size * 0.21, -size * 0.25, size * 0.065, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
   }
 
   function drawItemIcon(item, x, y, size) {
@@ -680,11 +853,15 @@
     roundRect(ctx, x - size / 2, y - size / 2, size, size, size * 0.28);
     ctx.fill();
     ctx.restore();
+    ctx.strokeStyle = 'rgba(255,255,255,0.62)';
+    ctx.lineWidth = 3;
+    roundRect(ctx, x - size / 2 + 2, y - size / 2 + 2, size - 4, size - 4, size * 0.27);
+    ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,0.36)';
     ctx.beginPath();
     ctx.arc(x - size * 0.18, y - size * 0.2, size * 0.18, 0, TAU);
     ctx.fill();
-    label(item.glyph, x, y + 2, size * 0.38, '#4d5b52', 'center', 900);
+    drawItemSymbol(item.key, x, y + 2, size * 0.72, '#4d5b52');
   }
 
   function drawShop() {
@@ -698,15 +875,15 @@
         shadowCard(34, iy, 652, 176, 30, '#fffaf0');
         drawItemIcon(item, 128, iy + 88, 112);
         label(item.name, 216, iy + 48, 25, '#464a41', 'left', 850);
-        label(item.desc, 216, iy + 84, 15, '#8f7b63', 'left', 600);
-        label('持有 ' + (db.items[item.key] || 0), 216, iy + 116, 14, '#718273', 'left', 700);
+        label(item.desc, 216, iy + 84, 18, '#796b58', 'left', 650);
+        label('持有 ' + (db.items[item.key] || 0), 216, iy + 117, 17, '#61776a', 'left', 720);
         pill('itemBuy:' + item.key, 452, iy + 98, 204, 48, '购买 · ' + item.price, 'gold');
       }
       shadowCard(34, 980, 652, 150, 30, '#3e554b');
       energyIcon(128, 1055, 40);
       label('金币换体力', 190, 1024, 24, '#ffffff', 'left', 850);
-      label('180 金币立即恢复 2 点', 190, 1058, 15, '#bcd8cc', 'left', 600);
-      label('每 3 分钟还会自然恢复 1 点', 190, 1086, 13, 'rgba(225,241,232,0.62)', 'left', 550);
+      label('180 金币立即恢复 2 点', 190, 1058, 18, '#d1e7db', 'left', 650);
+      label('每 3 分钟还会自然恢复 1 点', 190, 1087, 16, 'rgba(235,248,240,0.78)', 'left', 600);
       pill('coinEnergy', 472, 1032, 184, 52, '兑换', 'gold');
     } else {
       for (var i = 0; i < SKINS.length; i++) {
@@ -727,8 +904,8 @@
         var owned = db.owned.indexOf(i) >= 0;
         var starLock = totalStars() < sk.lockStars;
         var sub = owned ? (db.skin === i ? '正在使用' : '已拥有') : (starLock ? '收集 ' + sk.lockStars + ' 星解锁' : (i === 3 ? '九星限定款' : sk.price + ' 金币'));
-        label(sub, 266, y + 88, 16, '#8f7b63', 'left', 600);
-        label(i === 0 ? '轻盈顺滑' : (i === 1 ? '滚刷更宽 +6%' : (i === 2 ? '亮晶晶特效' : '星光拖尾')), 266, y + 119, 14, '#a4937c', 'left', 550);
+        label(sub, 266, y + 88, 18, '#796b58', 'left', 650);
+        label(i === 0 ? '轻盈顺滑' : (i === 1 ? '滚刷更宽 +6%' : (i === 2 ? '亮晶晶特效' : '星光拖尾')), 266, y + 120, 16, '#8e7f6c', 'left', 600);
         if (owned) {
           pill('skin:' + i, 266, y + 143, 166, 48, db.skin === i ? '使用中' : '装备', db.skin === i ? 'dark' : 'mint');
         } else if (starLock) {
@@ -775,9 +952,9 @@
     drawMiniRoller(72, 24, 65, db.skin);
     ctx.restore();
     label('三步滚出高光地面', 344, 181, 24, '#465148', 'left', 850);
-    label('1  按住地面拖动，滚刷跟着手走', 344, 224, 16, '#746955', 'left', 600);
-    label('2  来回叠刷 3–5 厘米，边缘更干净', 344, 258, 16, '#746955', 'left', 600);
-    label('3  超过 98.5% 即可过关', 344, 292, 16, '#746955', 'left', 600);
+    label('1  按住地面拖动，滚刷跟着手走', 344, 224, 18, '#746955', 'left', 640);
+    label('2  来回叠刷 3–5 厘米，边缘更干净', 344, 258, 18, '#746955', 'left', 640);
+    label('3  超过 ' + TARGET_PERCENT + '% 才能过关', 344, 292, 19, '#746955', 'left', 680);
 
     var tips = [
       { n: 'A', title: '小步快拖', body: '一次拖动太远会留下空隙，手指往返更稳。', c: '#f4cab5' },
@@ -796,7 +973,7 @@
       fitText(t.body, 18, 476, 600);
       label(t.body, 158, y + 99, 18, '#86745e', 'left', 600);
     });
-    label('所有奖励均保存在本机，不需要账号或联网。', W / 2, 1034, 15, '#8c7b64', 'center', 600);
+    label('所有奖励均保存在本机，不需要账号或联网。', W / 2, 1034, 17, '#806e57', 'center', 650);
     pill('home', 152, 1092, 416, 64, '我明白了', 'dark');
   }
 
@@ -989,7 +1166,7 @@
     var g = c.getContext('2d');
     var lv = run.level;
     g.clearRect(0, 0, dw, dh);
-    g.fillStyle = hexToRgba(lv.dirt, Math.min(0.76, 0.61 + run.index * 0.014));
+    g.fillStyle = hexToRgba(lv.dirt, Math.min(0.80, 0.65 + run.index * 0.014));
     g.fillRect(0, 0, dw, dh);
     for (var i = 0; i < 330; i++) {
       var x = rand(0, dw);
@@ -1039,14 +1216,15 @@
     return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + alpha + ')';
   }
   function makeStains(index) {
-    var count = 3 + Math.min(3, Math.floor(index * 0.46));
+    var count = 4 + Math.min(3, Math.floor(index * 0.42));
+    var tripleCount = Math.min(2, Math.floor(index / 3));
     for (var i = 0; i < count; i++) {
       var point = randomFloorPoint(76);
       var st = {
         x: point.x,
         y: point.y,
         r: rand(29 + index * 0.55, 40 + index * 0.7),
-        passes: index >= 6 && i === 0 ? 3 : 2,
+        passes: i < tripleCount ? 3 : 2,
         cooldown: 0,
         pulse: rand(0, TAU)
       };
@@ -1072,7 +1250,7 @@
     }
   }
   function makeBubbles(index) {
-    var n = Math.max(2, 4 - Math.floor(index / 3));
+    var n = index < 4 ? 3 : 2;
     for (var i = 0; i < n; i++) {
       var point = randomFloorPoint(70);
       run.bubbles.push({
@@ -1086,8 +1264,8 @@
   }
 
   function brushWidth() {
-    var base = 70 + Math.min(12, currentLevel * 1.5);
-    if (run && run.auto) return 124;
+    var base = 66 + Math.min(9, currentLevel * 0.9);
+    if (run && run.auto) return 132;
     if (db.owned.indexOf(1) >= 0 && db.skin === 1) base *= 1.06;
     if (run && run.boost > 0) base *= 1.48;
     return base;
@@ -1288,6 +1466,7 @@
     pointerDrag = null;
     phase = 'title';
     view = 'home';
+    syncHomeLevel();
     saveNow();
   }
 
@@ -1507,6 +1686,10 @@
     run.itemsUsed++;
     saveNow();
     sfxTap();
+    if (key === 'solvent') showToast('已使用 去渍喷雾 · 清除一处顽固污渍');
+    else if (key === 'bubbles') showToast('已使用 浓缩泡泡 · 10 秒超宽滚刷');
+    else if (key === 'timer') showToast('已使用 时间沙漏 · 剩余时间增加 15 秒');
+    else if (key === 'towel') showToast('已使用 焕新抹布 · 快速清洁身边区域');
   }
 
   function update(dt) {
@@ -1562,14 +1745,14 @@
       failLevel();
       return;
     }
-    if (run.coverage >= 0.985) finishLevel();
+    if (run.coverage >= TARGET_RATIO) finishLevel();
   }
 
   function autoClean(dt) {
     var floor = run.floor;
     var rowY = floor.y + 46 + run.autoRow * 78;
     var focusStain = null;
-    if (rowY > floor.y + floor.h - 8 && run.coverage < 0.985) {
+    if (rowY > floor.y + floor.h - 8 && run.coverage < TARGET_RATIO) {
       for (var i = 0; i < run.stains.length; i++) {
         if (run.stains[i].passes > 0) {
           focusStain = run.stains[i];
@@ -1610,15 +1793,15 @@
     ctx.fillStyle = 'rgba(255,255,255,0.28)';
     ctx.fillRect(0, 0, W, 178);
     iconButton('pause', 24, 24, 54, 'Ⅱ');
-    label('第 ' + (run.index + 1) + ' 关', 96, 42, 15, '#786852', 'left', 700);
-    label(lv.name, 96, 70, 28, '#404a42', 'left', 900);
-    label(fmtTime(run.time), 668, 52, 31, run.time < 10 ? '#d25d4a' : '#475148', 'right', 900);
-    label('剩余时间', 668, 80, 13, '#8b7c65', 'right', 600);
+    label('第 ' + (run.index + 1) + ' 关', 96, 42, 17, '#6f5f4a', 'left', 720);
+    label(lv.name, 96, 71, 31, '#39473f', 'left', 900);
+    label(fmtTime(run.time), 668, 52, 34, run.time < 10 ? '#d25d4a' : '#3f5148', 'right', 900);
+    label('剩余时间', 668, 82, 16, '#76664f', 'right', 650);
     iconButton('mute', 635, 105, 40, muted ? '×' : '♪');
 
     var pct = Math.min(100, run.coverage * 100);
-    label(Math.floor(pct) + '%', 44, 126, 22, '#4b574b', 'left', 850);
-    label('目标 98.5%', 676, 126, 14, '#826f56', 'right', 650);
+    label(Math.floor(pct) + '%', 44, 126, 25, '#405148', 'left', 880);
+    label('目标 ' + TARGET_PERCENT + '%', 676, 126, 17, '#826f56', 'right', 680);
     ctx.fillStyle = 'rgba(86,104,89,0.13)';
     roundRect(ctx, 43, 146, 634, 16, 8);
     ctx.fill();
@@ -1641,13 +1824,13 @@
     drawFloaters();
     drawRoller();
     if (run.tutorial) drawTutorial();
-    if (run.coverage > 0.96) drawRemainingGlints();
+    if (run.coverage > TARGET_RATIO - 0.02) drawRemainingGlints();
 
     shadowCard(26, 1166, 668, 84, 26, 'rgba(255,250,240,0.96)', 'rgba(70,60,45,0.12)');
-    label(run.boost > 0 ? '宽刷加速 ' + run.boost.toFixed(1) + '秒' : '拖动滚刷 · 小幅往返覆盖边缘', 56, 1195, 15, '#68725f', 'left', 650);
-    label('连刷 ' + run.combo + ' · 点击道具立即使用', 56, 1225, 13, '#9b835f', 'left', 650);
+    label(run.boost > 0 ? '宽刷加速 ' + run.boost.toFixed(1) + '秒' : '拖动滚刷 · 小幅往返覆盖边缘', 56, 1194, 17, '#5d6b60', 'left', 680);
+    label('连刷 ' + run.combo + ' · 点击道具立即使用', 56, 1226, 15, '#8d775a', 'left', 680);
     drawItemBar();
-    label(run.reviveUsed ? '复活道具已使用' : '完成度达到 98.5% 自动结算', W / 2, 1262, 13, 'rgba(110,90,66,0.54)', 'center', 550);
+    label(run.reviveUsed ? '本局复活机会已使用' : '完成度达到 ' + TARGET_PERCENT + '% 自动结算', W / 2, 1262, 15, 'rgba(110,90,66,0.62)', 'center', 600);
   }
 
   function drawItemBar() {
@@ -1662,12 +1845,15 @@
       roundRect(ctx, x, y, 52, 52, 17);
       ctx.fill();
       ctx.restore();
-      label(item.glyph, x + 26, y + 25, 21, '#45564e', 'center', 900);
+      ctx.strokeStyle = 'rgba(255,255,255,0.66)';
+      ctx.lineWidth = 2;
+      roundRect(ctx, x + 2, y + 2, 48, 48, 15);
+      ctx.stroke();
+      drawItemSymbol(item.key, x + 24, y + 24, 30, '#45564e');
       ctx.fillStyle = count ? '#3f554b' : '#b7ada0';
-      ctx.beginPath();
-      ctx.arc(x + 43, y + 43, 11, 0, TAU);
+      roundRect(ctx, x + 33, y + 34, 18, 17, 8);
       ctx.fill();
-      label(String(count), x + 43, y + 44, 10, '#fffaf0', 'center', 800);
+      label(String(count), x + 42, y + 43, 12, '#fffaf0', 'center', 850);
       registerHit('item:' + item.key, x, y, 52, 52);
     }
   }
@@ -1794,12 +1980,22 @@
             ctx.ellipse(o.x + Math.cos(a) * o.r * 0.34, o.y - o.r * 0.24 + Math.sin(a) * o.r * 0.24, o.r * 0.26, o.r * 0.13, a, 0, TAU);
             ctx.fill();
           }
+          ctx.strokeStyle = 'rgba(60,88,58,0.62)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(o.x, o.y + o.r * 0.2, o.r * 0.14, 0.15, Math.PI - 0.15);
+          ctx.stroke();
         } else {
           ctx.strokeStyle = 'rgba(255,255,255,0.55)';
           ctx.lineWidth = 4;
           ctx.beginPath();
           ctx.arc(o.x, o.y, o.r * 0.58, 0, TAU);
           ctx.stroke();
+          ctx.fillStyle = 'rgba(54,83,74,0.64)';
+          ctx.beginPath();
+          ctx.arc(o.x - o.r * 0.18, o.y - o.r * 0.22, o.r * 0.05, 0, TAU);
+          ctx.arc(o.x + o.r * 0.18, o.y - o.r * 0.22, o.r * 0.05, 0, TAU);
+          ctx.fill();
         }
       } else {
         var wood = o.tone === 'wood' || o.tone === 'counter' || o.tone === 'crate';
@@ -1827,6 +2023,16 @@
           ctx.lineTo(o.x + o.w - 18, o.y + o.h * 0.42);
           ctx.stroke();
         }
+        ctx.fillStyle = 'rgba(74,70,55,0.52)';
+        ctx.beginPath();
+        ctx.arc(o.x + o.w * 0.43, o.y + o.h * 0.34, 3.5, 0, TAU);
+        ctx.arc(o.x + o.w * 0.57, o.y + o.h * 0.34, 3.5, 0, TAU);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(74,70,55,0.48)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(o.x + o.w * 0.5, o.y + o.h * 0.39, o.w * 0.055, 0.2, Math.PI - 0.2);
+        ctx.stroke();
       }
       ctx.restore();
     }
@@ -1850,7 +2056,7 @@
         ctx.fillStyle = 'rgba(55,45,33,0.76)';
         roundRect(ctx, st.x - 31, st.y - st.r - 36, 62, 23, 12);
         ctx.fill();
-        label('再刷一次', st.x, st.y - st.r - 24, 11, '#fff6cf', 'center', 700);
+        label(st.passes > 1 ? '还需 ' + st.passes + ' 次' : '再刷一次', st.x, st.y - st.r - 24, 14, '#fff6cf', 'center', 750);
       }
     }
   }
@@ -1873,7 +2079,16 @@
       ctx.beginPath();
       ctx.arc(-b.r * 0.32, -b.r * 0.28, b.r * 0.18, 0, TAU);
       ctx.fill();
-      label('+', 0, 1, 22, '#4f9e92', 'center', 850);
+      ctx.fillStyle = '#4b7167';
+      ctx.beginPath();
+      ctx.arc(-5, -3, 2.2, 0, TAU);
+      ctx.arc(5, -3, 2.2, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = '#4b7167';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(0, 2, 5, 0.15, Math.PI - 0.15);
+      ctx.stroke();
       ctx.restore();
     }
   }
@@ -1968,8 +2183,8 @@
     ctx.save();
     ctx.globalAlpha = 0.95;
     shadowCard(f.x + 76, f.y + 130, f.w - 152, 126, 27, '#fff8e8', 'rgba(70,50,25,0.18)');
-    label('按住地面拖动', f.x + f.w / 2, f.y + 166, 25, '#4a5349', 'center', 850);
-    label('小幅往返，角落多刷一点', f.x + f.w / 2, f.y + 204, 17, '#85725a', 'center', 600);
+    label('按住地面拖动', f.x + f.w / 2, f.y + 166, 28, '#435148', 'center', 880);
+    label('小幅往返，角落多刷一点', f.x + f.w / 2, f.y + 204, 20, '#7b6851', 'center', 650);
     var ay = f.y + 238 + Math.sin(timeNow * 3) * 4;
     ctx.strokeStyle = '#de9f54';
     ctx.lineWidth = 4;
@@ -2006,7 +2221,7 @@
     roundRect(ctx, 64, 230, 592, 190, 42);
     ctx.fill();
     label(phase === 'won' ? '一尘不染！' : '还差一点点', W / 2, 292, 39, '#4b4438', 'center', 900);
-    label(phase === 'won' ? run.level.district + ' 又多了一处闪亮' : '时间到了，地面还留着一点污渍', W / 2, 342, 17, 'rgba(75,61,43,0.74)', 'center', 600);
+    label(phase === 'won' ? run.level.district + ' 又多了一处闪亮' : '时间到了，地面还留着一点污渍', W / 2, 342, 19, 'rgba(75,61,43,0.78)', 'center', 650);
     for (var i = 0; i < 3; i++) {
       var filled = i < run.stars;
       ctx.save();
@@ -2015,7 +2230,7 @@
       label('★', 0, 0, i === 1 ? 52 : 44, filled ? '#fff4bd' : 'rgba(255,255,255,0.26)', 'center', 900);
       ctx.restore();
     }
-    label('清洁完成度', 104, 470, 16, '#88745c', 'left', 650);
+    label('清洁完成度', 104, 470, 18, '#7c6a53', 'left', 700);
     label(Math.min(100, run.coverage * 100).toFixed(1) + '%', 616, 470, 24, '#4d584e', 'right', 850);
     ctx.fillStyle = 'rgba(99,115,96,0.12)';
     roundRect(ctx, 104, 494, 512, 14, 7);
@@ -2023,16 +2238,16 @@
     ctx.fillStyle = '#74cfb2';
     roundRect(ctx, 104, 494, 512 * Math.min(1, run.coverage), 14, 7);
     ctx.fill();
-    label('用时', 104, 552, 16, '#88745c', 'left', 650);
-    label((run.duration - run.time).toFixed(1) + ' 秒', 616, 552, 20, '#4d584e', 'right', 800);
-    label('连刷加成', 104, 596, 16, '#88745c', 'left', 650);
-    label('×' + run.combo, 616, 596, 20, '#4d584e', 'right', 800);
+    label('用时', 104, 552, 18, '#7c6a53', 'left', 700);
+    label((run.duration - run.time).toFixed(1) + ' 秒', 616, 552, 22, '#445349', 'right', 820);
+    label('连刷加成', 104, 596, 18, '#7c6a53', 'left', 700);
+    label('×' + run.combo, 616, 596, 22, '#445349', 'right', 820);
     if (phase === 'won') {
       ctx.fillStyle = '#f5e6bd';
       roundRect(ctx, 102, 634, 516, 72, 24);
       ctx.fill();
       coinIcon(146, 670, 17);
-      label('本关金币', 178, 670, 17, '#775d37', 'left', 650);
+      label('本关金币', 178, 670, 19, '#775d37', 'left', 700);
       label('+' + run.resultCoins, 588, 670, 28, '#8c672b', 'right', 900);
       if (!run.doubleClaimed) {
         pill('doubleAd', 102, 726, 516, 58, '观看广告 · 双倍金币 +' + run.resultCoins, 'gold');
@@ -2040,7 +2255,7 @@
         ctx.fillStyle = '#e1efdf';
         roundRect(ctx, 102, 726, 516, 58, 29);
         ctx.fill();
-        label('双倍奖励已领取', W / 2, 755, 18, '#53755d', 'center', 800);
+        label('双倍奖励已领取', W / 2, 755, 20, '#53755d', 'center', 820);
       }
       pill('next', 102, 802, 246, 60, run.index + 1 >= LEVELS.length ? '全部完成' : '下一关', 'dark');
       pill('resultHome', 370, 802, 248, 60, '返回首页', 'cream');
@@ -2049,19 +2264,19 @@
       ctx.fillStyle = '#f7e5dc';
       roundRect(ctx, 102, 638, 516, 74, 24);
       ctx.fill();
-      label('还差 ' + Math.max(0, 98.5 - run.coverage * 100).toFixed(1) + '%', W / 2, 675, 23, '#a25f4c', 'center', 850);
+      label('还差 ' + Math.max(0, TARGET_PERCENT - run.coverage * 100).toFixed(1) + '%', W / 2, 675, 23, '#a25f4c', 'center', 850);
       if (!run.reviveUsed) {
         pill('reviveAd', 102, 734, 516, 64, '观看广告 · 增加 20 秒', 'gold');
       } else {
         ctx.fillStyle = 'rgba(120,105,85,0.12)';
         roundRect(ctx, 102, 734, 516, 64, 32);
         ctx.fill();
-        label('本局复活机会已使用', W / 2, 766, 18, '#8f7c63', 'center', 700);
+        label('本局复活机会已使用', W / 2, 766, 20, '#816f57', 'center', 720);
       }
       pill('retry', 102, 818, 248, 62, '重新挑战', 'dark');
       pill('resultHome', 370, 818, 248, 62, '返回首页', 'cream');
     }
-    label('奖励仅保存在本机', W / 2, 966, 13, '#a08d74', 'center', 550);
+    label('奖励仅保存在本机', W / 2, 966, 15, '#947f66', 'center', 600);
   }
 
   function drawPauseModal() {
@@ -2069,12 +2284,12 @@
     ctx.fillRect(0, 0, W, H);
     shadowCard(92, 304, 536, 600, 40, '#fffaf0', 'rgba(50,40,25,0.3)');
     label('暂停一下', W / 2, 378, 38, '#465047', 'center', 900);
-    label('地面会在你回来时继续变亮', W / 2, 424, 17, '#8d7961', 'center', 600);
+    label('地面会在你回来时继续变亮', W / 2, 424, 19, '#7f6d56', 'center', 650);
     drawMiniRoller(W / 2, 520, 150, db.skin);
     pill('resume', 130, 628, 460, 66, '继续清洁', 'dark');
     pill('retry', 130, 710, 460, 64, '重新开始', 'mint');
     pill('resultHome', 130, 790, 460, 60, '返回首页', 'cream');
-    label('当前完成度 ' + Math.floor(run.coverage * 100) + '%', W / 2, 867, 15, '#8e7b64', 'center', 650);
+    label('当前完成度 ' + Math.floor(run.coverage * 100) + '%', W / 2, 867, 17, '#806f58', 'center', 680);
   }
 
   function drawEnergyModal() {
@@ -2084,18 +2299,18 @@
     energyIcon(W / 2, 394, 45);
     label('体力用完了', W / 2, 474, 36, '#465047', 'center', 900);
     syncEnergy();
-    label('每 3 分钟恢复 1 点，离线时间也会累计', W / 2, 522, 16, '#8d7961', 'center', 600);
+    label('每 3 分钟恢复 1 点，离线时间也会累计', W / 2, 522, 18, '#7e6d57', 'center', 620);
     ctx.fillStyle = '#e3f2e9';
     roundRect(ctx, 126, 566, 468, 96, 28);
     ctx.fill();
-    label('当前体力', 166, 595, 16, '#718173', 'left', 650);
+    label('当前体力', 166, 595, 18, '#64786b', 'left', 680);
     label(db.energy + ' / 12', 550, 595, 25, '#4d6657', 'right', 850);
     for (var i = 0; i < 12; i++) {
       ctx.fillStyle = i < db.energy ? '#72cbb7' : 'rgba(75,110,91,0.11)';
       roundRect(ctx, 166 + i * 30, 623, 20, 18, 7);
       ctx.fill();
     }
-    label('自然恢复：' + energyCountdown(), W / 2, 666, 14, '#748277', 'center', 650);
+    label('自然恢复：' + energyCountdown(), W / 2, 666, 16, '#68796e', 'center', 680);
     pill('energyAd', 126, 696, 468, 62, '观看广告 · 体力 +3', 'gold');
     pill('coinEnergy', 126, 770, 468, 58, '180 金币兑换 2 点体力', 'cream');
     pill('home', 126, 842, 468, 56, '稍后再来', 'dark');
@@ -2156,18 +2371,18 @@
     ctx.save();
     ctx.globalAlpha = a;
     ctx.fillStyle = 'rgba(48,57,51,0.92)';
-    fitText(toast.text, 17, 540, 650);
+    fitText(toast.text, 20, 540, 700);
     var tw = Math.min(600, ctx.measureText(toast.text).width + 52);
-    roundRect(ctx, W / 2 - tw / 2, 181, tw, 48, 24);
+    roundRect(ctx, W / 2 - tw / 2, 181, tw, 54, 27);
     ctx.fill();
-    label(toast.text, W / 2, 206, 17, '#fff9ed', 'center', 650);
+    label(toast.text, W / 2, 208, 20, '#fff9ed', 'center', 700);
     ctx.restore();
   }
 
   function render() {
     uiHits.length = 0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = '#2e3c34';
+    ctx.fillStyle = '#ead8bd';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(dpr * fit, 0, 0, dpr * fit, dpr * ox, dpr * oy);
     ctx.imageSmoothingEnabled = true;
