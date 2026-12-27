@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>谁在转桌！ · 猫咪开席</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#512b25;--rust:#ad3928;--tea:#116f62;--cream:#fff9df;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei UI",sans-serif;font-weight:700}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;isolation:isolate;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+background:radial-gradient(ellipse at 50% 36%,#fff3c4 0%,#f9dfa7 56%,#ebbf83 110%);user-select:none;-webkit-user-select:none}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,#fff5cd35 0px 17px,transparent 17px 34px),repeating-linear-gradient(0deg,#fff1b933 0px 17px,transparent 17px 34px)}
+#awning{position:fixed;top:0;left:0;height:min(3.7vh,38px);width:100%;z-index:-1;filter:drop-shadow(0 3px #6e311c40);background:linear-gradient(90deg,#b83b28 50%,#d84931 50%) 50% 0/102px 100%;mask:radial-gradient(26px 50% at 50% 49%,#000 97%,transparent 100%) 50% 0/51px 100%, linear-gradient(black 50%,transparent 50%)}
+main{width:min(100vw, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .554),560px);min-width:min(100vw,308px);position:relative;text-align:center;container-type:inline-size;padding:0 0 1px}
+main>section{display:flex;flex-direction:column;align-items:center;width:100%;gap:1.6cqw;padding:7.5cqw 0 2cqw}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:none;padding:0;background:transparent}
+button:focus-visible{outline:3px dashed var(--tea);outline-offset:4px}
+button:disabled{cursor:default;opacity:.45}
+button:not(:disabled):active{translate:0 2px;filter:brightness(.97)}
+header{height:14.7cqw;display:flex;align-items:center;justify-content:space-between;width:92%}
+h1{margin:0;font-size:10.2cqw;letter-spacing:.028em;line-height:1;font-weight:1000;transform:rotate(-3deg);color:#562823;paint-order:stroke fill;-webkit-text-stroke:.47cqw #562823;filter:drop-shadow(0 .7cqw #fffcdf) drop-shadow(.35cqw 1cqw #db995c)}
+h1 span{display:inline-block;transform:rotate(6deg) translateY(.02em)}
+h1 b{color:#d34529;-webkit-text-stroke:.45cqw #d34529;display:inline-block;transform:rotate(6deg);margin-right:-.32em}
+.mini{width:11.8cqw;height:11.8cqw;display:grid;place-items:center}
+.mini svg{width:8.3cqw;height:8.3cqw}
+.badge{display:flex;justify-content:space-between;align-items:center;width:90%;height:11cqw;padding-right:3.1cqw;background:#fff8db;border-radius:100px;border:.45cqw solid #834735;box-shadow:0 .8cqw #c7814c;font-size:3.65cqw}
+.badge button{border-radius:100px 0 0 100px;background:var(--tea);color:#fffceb;height:100%;padding:0 3.8cqw;box-shadow:inset 0 -.8cqw #0c453e66}
+.badge b{font-variant-numeric:tabular-nums;color:var(--rust);font-size:5cqw;vertical-align:baseline;margin:0 .5cqw}
+.badge div:last-child{color:var(--tea);display:flex;gap:1cqw;align-items:center}
+.badge svg{width:5cqw;height:5cqw}
+#board{width:100%;display:block;aspect-ratio:420/432;touch-action:none;overflow:visible;cursor:grab;outline:none}
+#board:active{cursor:grabbing}
+#note{min-height:5.8cqw;font-size:3.9cqw;color:#78372a;line-height:1.4;letter-spacing:.025em}
+.turns,.tools{display:flex;align-items:center;justify-content:center;gap:4cqw;width:100%}
+.turns{margin:1.4cqw 0 1cqw}
+.pill{height:13.5cqw;border:.58cqw solid var(--ink);border-radius:100px;box-shadow:inset 0 1cqw #fff9d455,inset 0 -1.2cqw #89251730,0 1cqw #743722,0 1.8cqw #b6783740;background:var(--cream);display:flex;justify-content:center;align-items:center}
+.turns .pill{width:17cqw}
+.pill svg{width:7.5cqw;height:7.5cqw}
+.pill.hot{width:46cqw;background:linear-gradient(#ff7050,#e83f2c);color:#fffce6;text-shadow:0 .42cqw #a0281c;font-size:5.3cqw;font-weight:900;gap:2.2cqw}
+.hot span{font-size:3.5cqw;letter-spacing:0;padding:.55cqw 2cqw;background:#a82b20;border-radius:100px;color:white}
+.tools{gap:7cqw}
+.tools button{display:flex;align-items:center;font-size:3.65cqw;gap:.95cqw;min-height:11.5cqw}
+.tools svg{width:4.9cqw;height:4.9cqw}
+dialog{padding:24px 20px 22px;background:#fff8de;color:var(--ink);width:min(88vw,374px);border:3px solid var(--ink);border-radius:28px;text-align:center;box-shadow:0 6px #a74a27,0 14px 36px #49121c60}
+dialog::backdrop{background:#47141077;backdrop-filter:blur(3px)}
+dialog h2{margin:2px 0 13px;font-size:26px}
+dialog p{text-align:left;margin:8px 0 18px;line-height:1.8;font-weight:500;font-size:16px}
+dialog .choice{display:block;width:100%;margin-top:10px;background:#ffebba;border:2px solid #743722;box-shadow:0 3px #743722;border-radius:16px;min-height:46px;font-size:17px}
+dialog .prime{background:var(--tea);color:white}
+dialog .x{position:absolute;right:10px;top:10px;font-size:24px;width:40px;height:40px}
+.cateyes{transform-origin:0px 1px;animation:blink 6.3s infinite}
+@keyframes blink{0%,58%,61%,100%{transform:scaleY(1)}60%{transform:scaleY(.08)}}
+.happy{animation:bob .35s ease-in-out alternate 2}
+@keyframes bob{to{transform:translateY(-6px) rotate(5deg)}}
+.shiny{animation:shine .95s ease-in-out infinite alternate}
+@keyframes shine{from{opacity:.7}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (orientation:portrait) and (min-width:700px){main{width:min(92vw,52dvh,880px)}}@media (max-height:620px){#awning{position:absolute;height:16px}}
+</style>
+</head>
+<body>
+<div id="awning"></div>
+<main><section>
+<header>
+<button id="audio" aria-label="音效" class="mini"></button>
+<h1><span>谁</span>在<b>转桌！</b></h1>
+<button id="help" aria-label="玩法说明" class="mini"></button>
+</header>
+<div class="badge">
+<button id="pick" aria-label="选桌"></button>
+<div id="steps"></div>
+<div><svg viewBox="0 0 24 24"><path fill="currentColor" d="M1 4 8 9 Q16 1 24 12 16 23 8 15L1 20Q4 12 1 4Z"/><circle cx="18" cy="11" r="1.7" fill="#fff8dc"/></svg><span id="eaten"></span></div>
+</div>
+<svg id="board" viewBox="-210 -216 420 432" aria-label="拖动圆桌，松手开饭。也可以用下方左右按钮预览。" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs id="art"></defs>
+<g id="base"></g><g id="cats"></g><g id="wheel"></g><g id="orders"></g><g id="center"></g><g id="anim" pointer-events="none"></g>
+</svg>
+<div id="note" role="status"></div>
+<div class="turns">
+<button id="left" class="pill" aria-label="逆时针预览"></button>
+<button id="serve" class="pill hot"></button>
+<button id="right" class="pill" aria-label="顺时针预览"></button>
+</div>
+<div class="tools">
+<button id="undo"></button><button id="hint"></button><button id="restart"></button>
+</div>
+</section></main>
+<dialog id="panel" aria-labelledby="heading"></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), nums=[0,1,2,3,4,5], around=fn=>nums.map(fn).join('');
+const icon=(p,attr='')=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" '+attr+'>'+p+'</svg>';
+const turn='<path d="M5 13a7.4 7.4 0 1 1 6 7M1 9.5l4 4 4.5-4.2"/>';
+$('help').innerHTML=icon('<circle cx="12" cy="12" r="10" fill="#fff7da"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 1.7M12 16.8v.1"/>');
+$('left').innerHTML=icon(turn);$('right').innerHTML=icon(turn,'style="transform:scaleX(-1)"');
+$('undo').innerHTML=icon('<path d="m8 4-6 6 6 6M3 10h10q9 0 8 10"/>')+'撤回';
+$('hint').innerHTML=icon('<path fill="#ffd25e" d="M9 17c0-5-4-4-4-9a7 7 0 1 1 14 0c0 5-4 4-4 9Z"/><path d="M10 21h4"/>')+'提示';
+$('restart').innerHTML=icon(turn)+'重来';
+const pos=(i,r)=>[Math.sin(i*Math.PI/3)*r,-Math.cos(i*Math.PI/3)*r];
+const group=(x,y,content,extra='')=>'<g transform="translate('+x+' '+y+')" '+extra+'>'+content+'</g>';
+const use=(obj,size=1,x=0,y=0)=>'<use href="#'+obj+'" transform="translate('+x+' '+y+') scale('+size+')"/>';
+const circ=(r,fill,stroke='none',sw=1,x=0,y=0)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+const label=(s,y,sz,color)=>'<text text-anchor="middle" y="'+y+'" font-size="'+sz+'" font-weight="900" fill="'+color+'">'+s+'</text>';
+const ink='#4b2b28';
+$('art').innerHTML=`
+<radialGradient id="laquer" fy="15%"><stop stop-color="#fa7245"/><stop offset="1" stop-color="#c53b27"/></radialGradient>
+<linearGradient id="jade" x2="0" y2="1"><stop stop-color="#289484"/><stop offset="1" stop-color="#126b62"/></linearGradient>
+<linearGradient id="maple" x2=".3" y2="1"><stop stop-color="#ffe5a1"/><stop offset=".6" stop-color="#ffcf76"/><stop offset="1" stop-color="#f3b854"/></linearGradient>
+<g id="F" stroke="#283643" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-8-6Q-6-18 4-12L9-6M-6 6Q-5 16 4 12L8 7" fill="#2880b8"/>
+<path d="M-10 0Q1-19 19-2Q23 2 15 7Q1 15-10 2L-19 9Q-16 1-19-9L-10-1" fill="#54c8e4"/>
+<path d="M-7 3Q4 12 15 6Q2 8-5 1" fill="#fffdd6" stroke="none"/>
+<path d="M6-8Q2 0 6 8M-4-3Q1 0-4 3" fill="none" stroke-width="1.8"/>
+<circle cx="12" cy="-1" r="2.2" fill="#263643" stroke="none"/><path stroke="white" d="m-3-5 4-1"/>
+</g>
+<g id="D" stroke="#6c3825" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3">
+<path d="M-18 5Q-20-1-15-4Q-16-10-9-10Q-6-16 0-12Q5-16 9-10Q16-11 15-4Q21 0 18 5Q12 12 0 12Q-14 12-18 5Z" fill="#ffb125"/>
+<path d="M-17 5Q-12-3-6-2Q-1-7 3-3Q10-6 17 5Q14 10 0 10Q-12 10-17 5" stroke="none" fill="#fff6c4"/>
+<path d="M-15-4l4 3M-9-10l3 6M0-12v6M9-10 6-4M15-4l-4 3" stroke="#ad5c24" stroke-width="1.9"/>
+<path d="M-10 3Q-7 0-3 0" stroke="white"/>
+</g>
+<g id="S" stroke="#782420" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+<path d="M-13-9Q0-20 12-11Q23-2 11 10Q4 16-6 10L-10 17L-13 11L-19 9L-10 4Q3 9 4 2Q4-4-6 1Q-15 5-18-9Z" fill="#ff6952"/>
+<path d="M-2-14Q2-10 1-4M10-11 5-5M15 0 8 0M6 5 10 10M0 9l-.5 3" stroke="#ffcf8e" stroke-width="3"/>
+<circle cx="-10" cy="-6" r="2.1" fill="#50281e" stroke="none"/><path d="M-16-11q-1-7 7-5M-5-4l-4 6" fill="none"/>
+</g>
+<g id="star"><path d="M0-11Q1-2 9 0Q2 2 0 11Q-2 2-9 0Q-2-2 0-11" fill="#ffdc52" stroke="#97501c" stroke-width="1.8"/></g>
+<g id="paw" fill="currentColor"><ellipse rx="8.5" ry="6" cy="4"/>${[-9,-3,3,9].map((x,i)=>'<ellipse rx="2.7" ry="3.8" cx="'+x+'" cy="'+(i===0||i===3?-2:-7)+'"/>').join('')}</g>
+<g id="flower" fill="#fffbda"><path d="M0 0Q-15-21 0-19Q9-33 13-14Q30-12 15-2Q20 18 3 10Q-8 24-12 10Q-29 5-14-7Q-14-18 0 0" fill="#fff1c4"/><circle r="5" fill="#e69b48"/></g>
+<g id="china">${circ(29,'#98422075','none',0,0,3)+circ(29,'#fffefa','#653724',2)+circ(25.4,'#f5ffff','#458ca8',1.7)+circ(21,'#d9eee8','#afd6d8',1)}
+${around(i=>'<g transform="rotate('+i*60+')"><path d="M-3-23 Q0-20 3-23" stroke="#458ca8" stroke-width="1.6" fill="none"/></g>')}</g>
+<g id="tick"><path d="m-8-1 6 6 11-12" stroke="#fffadc" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none"/></g>`;
+function cat(i,done,ready){
+const [coat,mark]=[['#ffb94f','#eb732d'],['#71637a','#48394d'],['#fff8e6','#e68843'],['#f0d2ae','#916050'],['#a9bcd0','#6e8397'],['#fffdf3','#37324b']][i];
+const f=i===3?'#704135':ink;
+const patch=[
+'<path d="M-12-19l4 8M-2-21v9M9-20l-3 9" fill="none" stroke-width="4" stroke-linecap="round" stroke="'+mark+'"/>',
+'<path d="M-25 13Q-10 8 0-7Q6 6 26 13Q14 26 0 24Q-15 26-25 13Z" fill="#fff8e6"/>',
+'<path fill="#ef914a" d="M-26-10Q-17-24-3-22Q3 0-24-1Z"/><path fill="#49404a" d="M9-21Q28-20 28-2Q14-2 9-21"/>',
+'<ellipse rx="14" ry="10" fill="#cb8b6b" cy="6"/>',
+'<path d="M-22-11l8 4M-13-18l5 7M0-21v9M13-18l-5 7M22-11l-8 4" fill="none" stroke-width="4" stroke-linecap="round" stroke="'+mark+'"/>',
+'<path d="M-26-9Q-15-25 7-21Q1-6-26-6" fill="#443746"/><path d="M13-16Q23-12 25-6Q14-5 13-16" fill="#443746"/>'
+][i];
+return `<g stroke-linecap="round" stroke-linejoin="round">
+<ellipse cy="25" rx="30" ry="7" fill="#9b5a2e40"/>
+<path d="M-21 17Q-22 32 0 32T21 17" fill="${['#d53931','#38b995','#fa8645','#4d87ad','#db5245','#d22d32'][i]}" stroke="${ink}" stroke-width="2.5"/>
+<path d="M-29-4Q-32-29-26-29Q-22-30-13-21Q-3-24 12-21Q26-34 28-27Q30-20 29-6C41 20 18 25 0 25C-22 25-40 18-29-4Z" stroke="${ink}" stroke-width="2.7" fill="${coat}"/>
+<path d="M-26-12l1-12 8 6M25-12l-1-12-8 6" fill="#fa9382"/>${patch}
+<ellipse cy="10" rx="13" ry="8" fill="#fff5db" opacity=".85"/>
+<g stroke="${f}" stroke-width="1.8" fill="none"><path d="M-26 5l-10-2M-26 9l-9 3M26 5l10-2M26 9l9 3"/></g>
+<g fill="#fd877d" opacity=".8"><ellipse cx="-20" cy="8" rx="5" ry="3"/><ellipse cx="20" cy="8" rx="5" ry="3"/></g>
+<g class="cateyes" style="animation-delay:${-i*.93}s">${[-13,13].map(x=>group(x,0,done?'<path d="M-5 2Q0-6 5 2" fill="none" stroke="'+ink+'" stroke-width="3.2"/>':'<ellipse rx="'+(ready?5.9:3.7)+'" ry="'+(ready?7.2:5)+'" fill="#39232b"/>'+circ(ready?2.5:1.4,'#fffef4','none',0,1,-2)+(ready?circ(1.4,'#ffce57','none',0,-2,3):''))).join('')}</g>
+<path d="M-3 4Q0 2 3 4L0 7Z" fill="#6b3429"/>
+${ready?'<path d="M-5 8Q0 21 5 8Z" stroke="#52282a" stroke-width="1.9" fill="#ff756f"/>':'<path d="M-6 8Q-4 13 0 7Q4 13 6 8" stroke="#552929" stroke-width="2" fill="none"/>'}
+${i===3||i===4?'<g transform="translate(22 -18) rotate(25)"><path d="M0 0Q-14-12-10 6L0 3Q14 13 10-6Z" fill="#ed4e42" stroke="#703126" stroke-width="2"/>'+circ(4,'#ffd036','#6c3721',1.8)+'</g>':''}
+${i===2?'<ellipse rx="14" ry="6" cy="-24" fill="#3d805d" stroke="#512b25" stroke-width="2"/><circle r="4" cy="-30" fill="#e1432c" stroke="#512b25" stroke-width="1.5"/>':''}
+${[-17,17].map(x=>group(x,23,'<ellipse rx="9" ry="6.7" fill="'+coat+'" stroke="'+ink+'" stroke-width="2.2"/><path d="M-2 3v2 M2 3v2" stroke="'+ink+'" stroke-width="1.6"/>')).join('')}</g>`
+}
+const tables=[
+ {food:'FDSFSD',counts:[1,1,1,1,1,1],wants:[...'DFDSFS'],limit:1,name:'一桌六口',guide:'按住盘子顺时针转一格，猫眼亮了就松手'},
+ {food:'SDDFSF',counts:[1,1,1,1,1,1],wants:[...'DFFSDS'],limit:2,name:'左右开弓',guide:'对准猫咪想吃的菜，松手就开饭'},
+ {food:'DFFSDS',counts:[1,1,1,1,1,1],wants:[...'FDDSFS'],limit:3,name:'留一手',guide:'三次吃完，先喂最多的猫就能赢吗？'},
+ {food:'DSDFSF',counts:[1,1,1,2,2,1],wants:['S','F','SD','D','F','SF'],limit:2,name:'还想再吃',guide:'先吃大圈，再吃小圈。×2 表示两份'},
+ {food:'SFDSFS',counts:[1,2,2,2,2,2],wants:['FS','S','FS','SD','FD','FS'],limit:4,name:'压轴硬菜',guide:'先大圈后小圈，四次能清盘吗？'}
+];
+const mod=n=>((n%6)+6)%6;
+function start(n){const t=tables[n];return {n,w:t.wants.slice(),c:t.counts.slice(),r:0,m:0}}
+function eligible(state,r){
+ return nums.filter(i=>{const j=mod(i-r);return state.c[j]>0&&state.w[i][0]===tables[state.n].food[j]});
+}
+function apply(state,r){
+ const hit=eligible(state,r);
+ if(!hit.length||state.m>=tables[state.n].limit)return {state,events:[]};
+ const s={n:state.n,w:state.w.slice(),c:state.c.slice(),r,m:state.m+1};
+ const events=hit.map(i=>{
+   const j=mod(i-r),item=state.w[i][0];
+   s.c[j]--;s.w[i]=state.w[i].slice(1);
+   return {i,j,item};
+ });
+ return {state:s,events};
+}
+const clear=s=>s.w.every(v=>!v);
+const key=s=>s.w.join('/')+'|'+s.c.join('');
+function solve(s){
+ const seen=new Set([key(s)]),q=[[s,[]]];
+ for(let k=0;k<q.length;k++){
+   const [cur,path]=q[k];
+   if(clear(cur))return {path,seen:seen.size};
+   for(const n of nums){
+     const {state:a}=apply(cur,n),h=key(a);
+     if(seen.has(h))continue;
+     q.push([a,path.concat(n)]);seen.add(h);
+   }
+ }
+ return {path:null,seen:seen.size};
+}
+const board=$('board'), panel=$('panel');
+let s=start(0),preview=0,historyStack=[],angle=0,busy=false,drag=null,mute=false,audioCtx,focusBefore;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,reduced?0:ms));
+const sum=a=>a.reduce((n,x)=>n+x,0);
+const seat=i=>[[0,-180],[169,-97],[169,97],[0,180],[-169,97],[-169,-97]][i];
+const glyphs={F:'鱼',D:'饺子',S:'虾'};
+function sound(pitch=470,dur=.06){
+ if(mute)return;
+ try{
+   audioCtx??=new (window.AudioContext||window.webkitAudioContext)();
+   const c=audioCtx,t=c.currentTime,osc=c.createOscillator(),g=c.createGain();
+   osc.type='sine';osc.frequency.value=pitch;osc.frequency.exponentialRampToValueAtTime(pitch*.38,t+dur);
+   osc.connect(g);g.connect(c.destination);g.gain.value=.075;g.gain.exponentialRampToValueAtTime(.0001,t+dur);osc.start(t);osc.stop(t+dur+.01);
+ }catch{}
+}
+function audioButton(){
+ $('audio').innerHTML=icon('<path d="M3 9v6h4l6 4V5L7 9Z" fill="#fff8df"/>'+(mute?'<path d="m17 10 4 4m0-4-4 4"/>':'<path d="M16 9q3 3 0 6m3-9q6 6 0 12"/>'));
+ $('audio').setAttribute('aria-label',mute?'打开音效':'关闭音效');
+}
+$('audio').onclick=()=>{mute=!mute;audioButton();sound()};
+audioButton();
+$('base').innerHTML=`
+<g opacity=".78">${[[-129,-165,1],[128,-157,.73],[-174,6,.5],[177,-14,.86],[-118,165,.78],[122,164,1]].map(([x,y,a])=>use('flower',a,x,y)).join('')}</g>
+<g opacity=".48" style="color:#bc7940">${[[-69,-176,-25],[78,-183,28],[-167,43,-20],[177,37,25],[-76,170,20],[82,177,-18]].map(([x,y,a])=>group(x,y,'<use href="#paw" transform="rotate('+a+')"/>')).join('')}</g>
+${circ(154,'#ac53283a','none',0,0,9)+circ(151,'#893922',ink,3,0,5)+circ(151,'url(#laquer)',ink,3)+circ(146,'none','#ffc568',2)+circ(141,'none','#ee8f46',1.5)}
+${around(i=>'<g transform="rotate('+i*60+')"><path d="M-50-127l-6 5-6-1-3 7-7 1-3 7-6 1-3 5M50-127l6 5 6-1 3 7 7 1 3 7 6 1 3 5" stroke="#ffb35b" stroke-width="2" fill="none"/>'+use('star',.5,68,-116)+'</g>')}
+${circ(115,'#833e25','none',0,0,4)+circ(115,'url(#jade)',ink,2.5)+circ(111,'none','#ffd078',2)+circ(106,'none','#7cc7a1',1.3)}`;
+function plates(){
+ $('wheel').innerHTML=around(j=>group(...pos(j,74),'<g id="dish'+j+'">'+use('china')+(s.c[j]?use(tables[s.n].food[j],1.08):'<g style="color:#9cbbbd">'+use('paw',.86)+'</g>')+(s.c[j]>1?group(14,14,circ(11.6,'#863d25','#fff7d6',1.7)+label('×2',4,12,'white')):'')+'</g>'))+around(i=>'<g transform="rotate('+(30+60*i)+')">'+use('star',.58,0,-91)+'<path d="M0-77v23" stroke="#70b39b" stroke-width="2" stroke-linecap="round"/></g>');
+}
+function setAngle(a){
+ angle=a;
+ $('wheel').setAttribute('transform','rotate('+a+')');
+ for(const j of nums)$('dish'+j).setAttribute('transform','rotate('+(-a)+')');
+}
+function face(hit,ate=[]){
+ $('cats').innerHTML=around(i=>group(...seat(i),'<g class="'+(ate.includes(i)?'happy':'')+'">'+cat(i,!s.w[i],hit.includes(i))+'</g>'));
+ $('orders').innerHTML=around(i=>{
+    const need=s.w[i],on=hit.includes(i),[x,y]=pos(i,133),[nx,ny]=pos(i+.25,137);
+    const link=on?'<g transform="rotate('+i*60+')">'+circ(32.7,'none','#ffec5e',3.6,0,-74)+'<path d="M0 -107v-6" stroke="#ffeb71" fill="none" stroke-width="4" stroke-linecap="round"/></g>':'';
+    const bubble=need?circ(21,'#81361966','none',0,0,2)+circ(21,on?'#ffef84':'#fff9e7',on?'#ffe353':ink,on?3:2.3)+use(need[0],.83)+(on?'<g class="shiny">'+use('star',.85,17,-13)+'</g>':''):circ(15,'#127461','#fff7d6',2)+use('tick');
+    const next=need[1]?group(nx,ny,circ(14.5,'#fff2c6','#763523',1.8)+use(need[1],.59)):'';
+    return link+next+group(x,y,bubble);
+ });
+}
+function heading(hit){
+ const t=tables[s.n],n=sum(t.counts);
+ $('pick').textContent='第 '+(s.n+1)+' 桌 ▾';
+ $('steps').innerHTML='还剩 <b>'+(t.limit-s.m)+'</b> 次开饭';
+ $('eaten').textContent=(n-sum(s.c))+' / '+n+' 口';
+ $('serve').innerHTML=hit.length?'开饭<span>'+hit.length+' 只</span>':'转桌找菜';
+ $('undo').disabled=!historyStack.length;
+ $('center').innerHTML=circ(37,'#0e5046')+circ(34,'url(#maple)','#673723',2)+circ(30,'url(#laquer)','#fff0b2',1.3)+
+ '<path d="M-20-13A24 24 0 0 1 19-14l-6-1m6 1 1-7M20 13A24 24 0 0 1-19 14l6 1m-6-1-1 7" fill="none" stroke="#ffe9a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+label(hit.length?hit.length+' 只':'转我',6,17,'#fffbe1');
+ const info=s.w.map((w,i)=>(i+1)+'号猫'+(w?'想吃'+[...w].map(c=>glyphs[c]).join('再吃'):'吃完了')+'，面前是'+(s.c[mod(i-preview)]?glyphs[t.food[mod(i-preview)]]:'空盘')).join('。');
+ board.setAttribute('aria-label','从正上方顺时针。'+info);
+}
+function draw(message,ate=[]){
+ const hit=eligible(s,preview);
+ face(hit,ate);heading(hit);$('note').textContent=message||(s.m?'眼睛亮了就能吃，空转不扣次数':tables[s.n].guide);
+}
+function redraw(msg,ate=[]){
+ stopPreview();preview=s.r;plates();setAngle(s.r*60);draw(msg,ate);
+}
+function select(r){
+ if(r!==preview){preview=r;sound();draw(eligible(s,preview).length?'眼睛亮了就能吃，松手开饭':'没有对上，继续转一转')}
+}
+let turns=[];function stopPreview(){turns.forEach(a=>a.cancel());turns=[]}function showAt(r,msg){
+ stopPreview();const from=angle; preview=mod(r);setAngle(preview*60);const diff=(angle-from%360+540)%360-180;if(!reduced&&Math.abs(diff)>1){turns=[$('wheel'),...nums.map(j=>$('dish'+j))].map((g,j)=>g.animate([from,from+diff].map(a=>({transform:'rotate('+(j?-a:a)+'deg)'})),{duration:130+Math.abs(diff)*.38,easing:'ease-out'}))}
+ const n=eligible(s,preview).length;
+ draw(msg||(n?'这次能喂 '+n+' 只，按「开饭」确认':'这次没对上，再转一格看看'));sound();
+}
+function locked(){return busy||!!drag||panel.open}
+function rotate(dir){if(!locked())showAt(preview+dir)}
+$('left').onclick=()=>rotate(-1);
+$('right').onclick=()=>rotate(1);
+function pointer(ev){
+ const a=board.getBoundingClientRect(),x=ev.clientX-a.x-a.width/2,y=ev.clientY-a.y-a.height/2;
+ return {a:Math.atan2(x,-y)*180/Math.PI,d:Math.hypot(x,y)*420/a.width};
+}
+board.onpointerdown=e=>{
+ if(locked()||e.button!==0)return;
+ const p=pointer(e);if(p.d>163)return;
+ stopPreview();board.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,r:preview,a:p.a,x:e.clientX,y:e.clientY,central:p.d<37,move:0};
+};
+board.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const p=pointer(e),delta=(p.a-drag.a+540)%360-180;
+ drag.a=p.a;
+ if(drag.central){
+   drag.move=(e.clientX-drag.x)*380/board.clientWidth;
+ }else if(p.d>24){drag.move+=delta}
+ const value=drag.r*60+drag.move;
+ setAngle(value);select(mod(Math.round(value/60)));
+};
+function cancel(){
+ if(!drag)return;
+ const {r}=drag;drag=null;showAt(r,'已取消这次转动');
+}
+board.onpointercancel=e=>{if(drag?.id===e.pointerId)cancel()};
+board.onlostpointercapture=board.onpointercancel;
+window.addEventListener('blur',cancel);
+board.onpointerup=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const d=drag;drag=null;
+ if(pointer(e).d>178){showAt(d.r,'已取消这次转动');return}
+ if(Math.abs(d.move)<9&&!d.central){showAt(d.r,'按住盘子沿圆桌拖动，松手开饭');return}
+ serve();
+};
+function animateBite(events){
+ $('anim').innerHTML=events.map(({i,item})=>{
+   const [x,y]=pos(i,74),[ex,ey]=seat(i);
+   return '<g id="stick'+i+'"><g transform="rotate('+i*60+')"><path d="M-17-155 -4-77M17-155 4-77" stroke="#763921" stroke-width="5" stroke-linecap="round"/><path d="M-17-155 -4-77M17-155 4-77" stroke="#ffca60" stroke-width="2.5"/></g></g><g id="bite'+i+'">'+use(item,1.13,x,y)+'</g>';
+ }).join('');
+ if(reduced)return;
+ for(const {i} of events){
+  const [x,y]=pos(i,74),[ex,ey]=seat(i);
+  $('stick'+i).animate([{transform:'translate('+(ex-x)*.65+'px,'+(ey-y)*.65+'px)',opacity:0},{transform:'none',opacity:1,offset:.34},{transform:'translate('+(ex-x)*.72+'px,'+(ey-y)*.72+'px)',opacity:0}],{duration:420,fill:'forwards'});
+  $('bite'+i).animate([{transform:'none'},{transform:'none',offset:.3},{transform:'translate('+(ex-x*.55)+'px,'+(ey-y*.55)+'px) scale(.55)',opacity:.4}],{duration:420,fill:'forwards'});
+ }
+}
+async function serve(){
+ if(locked())return;
+ stopPreview();const {state,events}=apply(s,preview);
+ if(!events.length){setAngle(preview*60);draw('按住盘子拖动，或用左右箭头转桌');return}
+ busy=true;
+ const a=angle,delta=(60*preview-a%360+540)%360-180;
+ if(Math.abs(delta)>1&&!reduced)await new Promise(resolve=>{
+   const begin=performance.now();
+   function snap(t){const f=Math.min(1,Math.max(0,(t-begin)/110));setAngle(a+delta*(1-(1-f)**3));if(f<1)requestAnimationFrame(snap);else resolve()}
+   requestAnimationFrame(snap);
+ });
+ setAngle(60*preview);
+ historyStack.push(s);s=state;
+ animateBite(events);sound(680,.09);
+ await wait(135);plates();sound(320,.12);
+ await wait(290);$('anim').innerHTML='';
+ const left=tables[s.n].limit-s.m;
+ redraw(clear(s)?'光盘啦！':events.length+' 只开吃！还差 '+sum(s.c)+' 口',events.map(ev=>ev.i));
+ if(clear(s)||left===0){
+   await wait(420);busy=false;result();
+ }else busy=false;
+}
+$('serve').onclick=()=>{if(!locked()){if(eligible(s,preview).length)serve();else showAt(preview+nums.find(r=>eligible(s,mod(preview+r)).length))}};
+function loadLevel(n){
+ if(locked())return;
+ s=start(n);historyStack=[];redraw();
+}
+$('restart').onclick=()=>loadLevel(s.n);
+function undo(){
+ if(locked()||!historyStack.length)return;
+ s=historyStack.pop();redraw('已撤回，可以换个方向试试');sound(330);
+}
+$('undo').onclick=undo;
+$('hint').onclick=()=>{
+ if(locked())return;
+ const {path}=solve(s);
+ if(!path){$('note').textContent='剩下的次数不够了，试试撤回上一步';return}
+ if(path.length)showAt(path[0],'已转到推荐位置，点「开饭」即可');
+};
+function dismiss(){panel.close();if(focusBefore)focusBefore.focus({preventScroll:true})}
+function modal(title,desc,opts,closable=true){
+ focusBefore=document.activeElement;
+ panel.innerHTML='<h2 id="heading">'+title+'</h2><p>'+desc+'</p>'+opts.map(([str,fn,active])=>'<button class="choice '+(active?'prime':'')+'">'+str+'</button>').join('')+(closable?'<button class="x" aria-label="关闭">×</button>':'');
+ panel.querySelectorAll('.choice').forEach((k,i)=>k.onclick=()=>{dismiss();opts[i][1]()});
+ if(closable)panel.querySelector('.x').onclick=dismiss;
+ panel.oncancel=e=>{e.preventDefault();if(closable)dismiss()};
+ panel.showModal();
+ (panel.querySelector('.prime')||panel.querySelector('button')).focus({preventScroll:true});
+}
+function result(){
+ const won=clear(s),last=s.n===tables.length-1;
+ const text=won?(last?'最后这桌只有一种四步解，你找到了！':'用 '+s.m+' 次开饭，吃完了 '+sum(tables[s.n].counts)+' 口。'+(s.n===0?'下一桌要分两次上菜。':'')):'还差 '+sum(s.c)+' 口。可以撤回最后一次，或者从头找一条新路线。';
+ modal(won?(last?'压轴桌，光盘！':'全桌吃饱啦！'):'还有猫在等菜',text,
+ [[won?(last?'再玩第一桌':'下一桌'):'撤回一步',won?()=>loadLevel((s.n+1)%tables.length):undo,true],['重玩本桌',()=>loadLevel(s.n)],['选桌',pick]],false);
+}
+function pick(){
+ if(locked())return;
+ modal('今天吃哪桌？','随时可以挑战压轴桌。换桌会重置当前进度。',tables.map((t,n)=>[(n+1)+'　'+t.name+'　·　'+t.limit+' 次',()=>loadLevel(n),n===s.n]).concat(clear(s)||s.m>=tables[s.n].limit?[['返回结算',result]]:[]),!clear(s)&&s.m<tables[s.n].limit);
+}
+$('pick').onclick=pick;
+$('help').onclick=()=>{
+ if(locked())return;
+ modal('转桌小窍门','<b>看气泡</b>　大圈是现在想吃的菜，小圈是下一口。盘子上的 ×2 代表两份。<br><b>转圆桌</b>　按住盘子画圈，松手开饭。正对想吃的菜时，猫眼会亮起来，每只猫一次只吃一口。<br><b>想慢慢看？</b>　点左右箭头预览，再点开饭。没有猫动筷就不扣次数。<br><b>键盘</b>　方向键转桌，空格开饭，Z 撤回。',[['知道了',()=>{},true]]);
+};
+window.addEventListener('keydown',e=>{
+ if(panel.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='Escape'){cancel();return}
+ if(locked())return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();rotate(e.key==='ArrowRight'?1:-1)}
+ else if(e.key===' '){e.preventDefault();if(!e.repeat)serve()}
+ else if(e.key.toLowerCase()==='z')undo();
+});
+redraw();
+</script></body></html>
