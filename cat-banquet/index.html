@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7daa1">
+<meta name="description" content="六只猫等开饭！转动餐桌，挑战 30 桌谜题和每日一桌。">
 <title>谁在转桌！ · 猫咪开席</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%2210%22%20fill%3D%22%23147362%22%2F%3E%3Cpath%20fill%3D%22%23ffc057%22%20stroke%3D%22%23592721%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20d%3D%22M5%2016%206%205%2014%2010Q18%209%2022%2010L30%205%2031%2016C42%2036-6%2036%205%2016Z%22%2F%3E%3Cpath%20d%3D%22M11%2018v2m14-2v2m-11%203q2%203%204%200%202%203%204%200%22%20stroke%3D%22%23592721%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E">
 <style>
@@ -58,6 +60,60 @@ dialog .x{position:absolute;right:10px;top:10px;font-size:24px;width:40px;height
 @keyframes shine{from{opacity:.7}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 @media (orientation:portrait) and (min-width:700px){main{width:min(92vw,52dvh,880px)}}@media (max-height:620px){#awning{position:absolute;height:16px}}
+main{width:min(100vw,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .51),558px);min-width:min(100vw,290px)}
+main>section{padding:7.7cqw 0 1.5cqw;gap:1.38cqw}
+header{height:14.5cqw}
+nav{display:flex;align-items:stretch;justify-content:center;gap:1cqw;background:#c5834236;padding:.9cqw;border-radius:20cqw;width:83%;margin:1.2cqw 0 .9cqw}
+nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:1.3cqw;height:9.3cqw;border-radius:10cqw;font-size:3.8cqw;color:#77371d}
+nav svg{width:4.6cqw;height:4.6cqw}
+nav button[aria-pressed=true]{background:#a93421;color:#fffae4;box-shadow:0 .6cqw #732a13,inset 0 .6cqw #db5d3f}
+nav small{font-size:3.2cqw;font-weight:800}
+.badge{width:93%;padding-right:3cqw;height:11.5cqw}
+.badge button{padding:0 3.2cqw}
+#note{width:100%;font-size:3.8cqw;letter-spacing:0;line-height:5.9cqw;white-space:nowrap}
+.tools{justify-content:space-between;width:92%;gap:0}
+.tools button{min-width:16cqw;justify-content:center;font-size:3.4cqw;min-height:12cqw;gap:.7cqw}
+.tools svg{width:4.8cqw;height:4.8cqw}
+dialog{width:min(94vw,414px);padding:20px;max-height:91dvh;overscroll-behavior:contain}
+dialog p{margin-bottom:12px;line-height:1.6}
+dialog small{display:block;color:#774335;font-size:13px;line-height:1.6;margin:8px 0}
+dialog h2{font-size:23px;margin:2px 18px 9px}
+dialog h3{font-size:14px;margin:12px 0 4px;text-align:left;color:#7c3822}
+dialog .choice{font-size:16px}
+dialog .prime{background:#106558}
+dialog .soft{background:transparent;box-shadow:none;border:0;text-decoration:underline;font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.nums button{min-height:44px;border:1.6px solid #c08d56;border-radius:11px;background:#ffebc0;position:relative;font-size:17px;box-shadow:0 2px #bc8551}
+.nums .done{background:#d1ead4;color:#105846;border-color:#2f7959}
+.nums .clean{background:#ffdb66;color:#6e3617;border-color:#b76c26}
+.nums .selected{outline:2px solid #a42f19;outline-offset:1px}
+.nums sup{font-size:11px;margin-left:1px}
+.pstats{display:flex;justify-content:space-around;background:#fbe7b8;padding:9px 2px;border-radius:14px;margin:12px 0;font-size:14px}
+.pstats b{display:block;color:var(--tea);font-size:21px}
+.seal{color:#903120;letter-spacing:.09em;font-size:14px}
+dialog textarea{font:inherit;font-size:15px;width:100%;background:#fffdf1;border:1px solid #b07447;border-radius:10px;color:#582d1d;resize:none;user-select:text;-webkit-user-select:text;padding:11px;min-height:132px}
+#hint.active{color:#982213}
+#board{touch-action:none}
+@media(max-height:620px){main>section{padding-top:6cqw;gap:1cqw}}
+@media(max-width:350px){dialog{padding:14px}dialog h2{font-size:21px}.nums button{min-height:40px}}
+@media(orientation:portrait) and (min-width:700px){main{width:min(92vw,50dvh,880px)}}
+/* All poses use each cat's own coordinate system. */
+#cats .happy{animation:none}
+.diner .cat-sad,.diner[data-sigh] .cat-face{display:none}
+.diner[data-sigh] .cat-sad{display:inline}
+@media (prefers-reduced-motion:no-preference){
+  .diner .cat-blink{transform-origin:0 1px;animation:cat-blink 4.9s ease-in-out var(--cat-phase) infinite}
+  .diner.waiting .cat-tap{animation:cat-tap 4.4s ease-in-out var(--cat-phase) infinite}
+  .diner.eager .cat-head{animation:cat-lean .76s ease-in-out var(--cat-phase) infinite alternate}
+  .diner.sated .cat-head{animation:cat-doze 2.8s ease-in-out var(--cat-phase) infinite alternate}
+  .diner.sated .cat-tongue{transform-origin:0 10px;animation:cat-lick 3.8s ease-out infinite}
+  .diner[data-sigh] .cat-head,.diner[data-sigh] .cat-tap{animation:none}
+}
+@keyframes cat-blink{0%,42%,46%,100%{transform:scaleY(1)}44%{transform:scaleY(.08)}}
+@keyframes cat-tap{0%,68%,74%,79%,100%{transform:none}71%{transform:translateY(-4px)}77%{transform:translateY(-2px)}}
+@keyframes cat-lean{to{transform:translate(var(--lean-x),var(--lean-y)) rotate(var(--tilt))}}
+@keyframes cat-doze{to{transform:translateY(1.6px) rotate(var(--tilt))}}
+@keyframes cat-lick{0%,16%,69%,79%,100%{transform:scaleY(.07)}9%,74%{transform:scaleY(1) rotate(26deg)}}
 </style>
 </head>
 <body>
@@ -68,6 +124,7 @@ dialog .x{position:absolute;right:10px;top:10px;font-size:24px;width:40px;height
 <h1><span>谁</span>在<b>转桌！</b></h1>
 <button id="help" aria-label="玩法说明" class="mini"></button>
 </header>
+<nav aria-label="游戏模式"><button id="story">闯关</button><button id="daily">每日一桌</button></nav>
 <div class="badge">
 <button id="pick" aria-label="选桌"></button>
 <div id="steps"></div>
@@ -75,7 +132,7 @@ dialog .x{position:absolute;right:10px;top:10px;font-size:24px;width:40px;height
 </div>
 <svg id="board" viewBox="-210 -216 420 432" aria-label="拖动圆桌，松手开饭。也可以用下方左右按钮预览。" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <defs id="art"></defs>
-<g id="base"></g><g id="cats"></g><g id="wheel"></g><g id="orders"></g><g id="center"></g><g id="anim" pointer-events="none"></g>
+<g id="base"></g><g id="cats"></g><g id="wheel"></g><g id="orders"></g><g id="center"></g><g id="anim" pointer-events="none"></g><g id="fx" pointer-events="none"></g>
 </svg>
 <div id="note" role="status"></div>
 <div class="turns">
@@ -84,7 +141,7 @@ dialog .x{position:absolute;right:10px;top:10px;font-size:24px;width:40px;height
 <button id="right" class="pill" aria-label="顺时针预览"></button>
 </div>
 <div class="tools">
-<button id="undo"></button><button id="hint"></button><button id="restart"></button>
+<button id="undo"></button><button id="hint"></button><button id="restart"></button><button id="share"></button><button id="records"></button>
 </div>
 </section></main>
 <dialog id="panel" aria-labelledby="heading"></dialog>
@@ -132,181 +189,464 @@ $('art').innerHTML=`
 <g id="china">${circ(29,'#98422075','none',0,0,3)+circ(29,'#fffefa','#653724',2)+circ(25.4,'#f5ffff','#458ca8',1.7)+circ(21,'#d9eee8','#afd6d8',1)}
 ${around(i=>'<g transform="rotate('+i*60+')"><path d="M-3-23 Q0-20 3-23" stroke="#458ca8" stroke-width="1.6" fill="none"/></g>')}</g>
 <g id="tick"><path d="m-8-1 6 6 11-12" stroke="#fffadc" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none"/></g>`;
-function cat(i,done,ready){
-const [coat,mark]=[['#ffb94f','#eb732d'],['#71637a','#48394d'],['#fff8e6','#e68843'],['#f0d2ae','#916050'],['#a9bcd0','#6e8397'],['#fffdf3','#37324b']][i];
-const f=i===3?'#704135':ink;
-const patch=[
-'<path d="M-12-19l4 8M-2-21v9M9-20l-3 9" fill="none" stroke-width="4" stroke-linecap="round" stroke="'+mark+'"/>',
-'<path d="M-25 13Q-10 8 0-7Q6 6 26 13Q14 26 0 24Q-15 26-25 13Z" fill="#fff8e6"/>',
-'<path fill="#ef914a" d="M-26-10Q-17-24-3-22Q3 0-24-1Z"/><path fill="#49404a" d="M9-21Q28-20 28-2Q14-2 9-21"/>',
-'<ellipse rx="14" ry="10" fill="#cb8b6b" cy="6"/>',
-'<path d="M-22-11l8 4M-13-18l5 7M0-21v9M13-18l-5 7M22-11l-8 4" fill="none" stroke-width="4" stroke-linecap="round" stroke="'+mark+'"/>',
-'<path d="M-26-9Q-15-25 7-21Q1-6-26-6" fill="#443746"/><path d="M13-16Q23-12 25-6Q14-5 13-16" fill="#443746"/>'
-][i];
-return `<g stroke-linecap="round" stroke-linejoin="round">
-<ellipse cy="25" rx="30" ry="7" fill="#9b5a2e40"/>
-<path d="M-21 17Q-22 32 0 32T21 17" fill="${['#d53931','#38b995','#fa8645','#4d87ad','#db5245','#d22d32'][i]}" stroke="${ink}" stroke-width="2.5"/>
-<path d="M-29-4Q-32-29-26-29Q-22-30-13-21Q-3-24 12-21Q26-34 28-27Q30-20 29-6C41 20 18 25 0 25C-22 25-40 18-29-4Z" stroke="${ink}" stroke-width="2.7" fill="${coat}"/>
-<path d="M-26-12l1-12 8 6M25-12l-1-12-8 6" fill="#fa9382"/>${patch}
-<ellipse cy="10" rx="13" ry="8" fill="#fff5db" opacity=".85"/>
-<g stroke="${f}" stroke-width="1.8" fill="none"><path d="M-26 5l-10-2M-26 9l-9 3M26 5l10-2M26 9l9 3"/></g>
-<g fill="#fd877d" opacity=".8"><ellipse cx="-20" cy="8" rx="5" ry="3"/><ellipse cx="20" cy="8" rx="5" ry="3"/></g>
-<g class="cateyes" style="animation-delay:${-i*.93}s">${[-13,13].map(x=>group(x,0,done?'<path d="M-5 2Q0-6 5 2" fill="none" stroke="'+ink+'" stroke-width="3.2"/>':'<ellipse rx="'+(ready?5.9:3.7)+'" ry="'+(ready?7.2:5)+'" fill="#39232b"/>'+circ(ready?2.5:1.4,'#fffef4','none',0,1,-2)+(ready?circ(1.4,'#ffce57','none',0,-2,3):''))).join('')}</g>
-<path d="M-3 4Q0 2 3 4L0 7Z" fill="#6b3429"/>
-${ready?'<path d="M-5 8Q0 21 5 8Z" stroke="#52282a" stroke-width="1.9" fill="#ff756f"/>':'<path d="M-6 8Q-4 13 0 7Q4 13 6 8" stroke="#552929" stroke-width="2" fill="none"/>'}
-${i===3||i===4?'<g transform="translate(22 -18) rotate(25)"><path d="M0 0Q-14-12-10 6L0 3Q14 13 10-6Z" fill="#ed4e42" stroke="#703126" stroke-width="2"/>'+circ(4,'#ffd036','#6c3721',1.8)+'</g>':''}
-${i===2?'<ellipse rx="14" ry="6" cy="-24" fill="#3d805d" stroke="#512b25" stroke-width="2"/><circle r="4" cy="-30" fill="#e1432c" stroke="#512b25" stroke-width="1.5"/>':''}
-${[-17,17].map(x=>group(x,23,'<ellipse rx="9" ry="6.7" fill="'+coat+'" stroke="'+ink+'" stroke-width="2.2"/><path d="M-2 3v2 M2 3v2" stroke="'+ink+'" stroke-width="1.6"/>')).join('')}</g>`
-}
-const tables=[
- {food:'FDSFSD',counts:[1,1,1,1,1,1],wants:[...'DFDSFS'],limit:1,name:'一桌六口',guide:'按住盘子顺时针转一格，猫眼亮了就松手'},
- {food:'SDDFSF',counts:[1,1,1,1,1,1],wants:[...'DFFSDS'],limit:2,name:'左右开弓',guide:'对准猫咪想吃的菜，松手就开饭'},
- {food:'DFFSDS',counts:[1,1,1,1,1,1],wants:[...'FDDSFS'],limit:3,name:'留一手',guide:'三次吃完，先喂最多的猫就能赢吗？'},
- {food:'DSDFSF',counts:[1,1,1,2,2,1],wants:['S','F','SD','D','F','SF'],limit:2,name:'还想再吃',guide:'先吃大圈，再吃小圈。×2 表示两份'},
- {food:'SFDSFS',counts:[1,2,2,2,2,2],wants:['FS','S','FS','SD','FD','FS'],limit:4,name:'压轴硬菜',guide:'先大圈后小圈，四次能清盘吗？'}
-];
-const mod=n=>((n%6)+6)%6;
-function start(n){const t=tables[n];return {n,w:t.wants.slice(),c:t.counts.slice(),r:0,m:0}}
-function eligible(state,r){
- return nums.filter(i=>{const j=mod(i-r);return state.c[j]>0&&state.w[i][0]===tables[state.n].food[j]});
-}
-function apply(state,r){
- const hit=eligible(state,r);
- if(!hit.length||state.m>=tables[state.n].limit)return {state,events:[]};
- const s={n:state.n,w:state.w.slice(),c:state.c.slice(),r,m:state.m+1};
- const events=hit.map(i=>{
-   const j=mod(i-r),item=state.w[i][0];
-   s.c[j]--;s.w[i]=state.w[i].slice(1);
-   return {i,j,item};
- });
- return {state:s,events};
-}
-const clear=s=>s.w.every(v=>!v);
-const key=s=>s.w.join('/')+'|'+s.c.join('');
-function solve(s){
- const seen=new Set([key(s)]),q=[[s,[]]];
- for(let k=0;k<q.length;k++){
-   const [cur,path]=q[k];
-   if(clear(cur))return {path,seen:seen.size};
-   for(const n of nums){
-     const {state:a}=apply(cur,n),h=key(a);
-     if(seen.has(h))continue;
-     q.push([a,path.concat(n)]);seen.add(h);
-   }
- }
- return {path:null,seen:seen.size};
-}
 const board=$('board'), panel=$('panel');
-let s=start(0),preview=0,historyStack=[],angle=0,busy=false,drag=null,mute=false,audioCtx,focusBefore;
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,reduced?0:ms));
 const sum=a=>a.reduce((n,x)=>n+x,0);
 const seat=i=>[[0,-180],[169,-97],[169,97],[0,180],[-169,97],[-169,-97]][i];
 const glyphs={F:'鱼',D:'饺子',S:'虾'};
-function sound(pitch=470,dur=.06){
- if(mute)return;
- try{
-   audioCtx??=new (window.AudioContext||window.webkitAudioContext)();
-   const c=audioCtx,t=c.currentTime,osc=c.createOscillator(),g=c.createGain();
-   osc.type='sine';osc.frequency.value=pitch;osc.frequency.exponentialRampToValueAtTime(pitch*.38,t+dur);
-   osc.connect(g);g.connect(c.destination);g.gain.value=.075;g.gain.exponentialRampToValueAtTime(.0001,t+dur);osc.start(t);osc.stop(t+dur+.01);
- }catch{}
-}
-function audioButton(){
- $('audio').innerHTML=icon('<path d="M3 9v6h4l6 4V5L7 9Z" fill="#fff8df"/>'+(mute?'<path d="m17 10 4 4m0-4-4 4"/>':'<path d="M16 9q3 3 0 6m3-9q6 6 0 12"/>'));
- $('audio').setAttribute('aria-label',mute?'打开音效':'关闭音效');
-}
-$('audio').onclick=()=>{mute=!mute;audioButton();sound()};
-audioButton();
 $('base').innerHTML=`
 <g opacity=".78">${[[-129,-165,1],[128,-157,.73],[-174,6,.5],[177,-14,.86],[-118,165,.78],[122,164,1]].map(([x,y,a])=>use('flower',a,x,y)).join('')}</g>
 <g opacity=".48" style="color:#bc7940">${[[-69,-176,-25],[78,-183,28],[-167,43,-20],[177,37,25],[-76,170,20],[82,177,-18]].map(([x,y,a])=>group(x,y,'<use href="#paw" transform="rotate('+a+')"/>')).join('')}</g>
 ${circ(154,'#ac53283a','none',0,0,9)+circ(151,'#893922',ink,3,0,5)+circ(151,'url(#laquer)',ink,3)+circ(146,'none','#ffc568',2)+circ(141,'none','#ee8f46',1.5)}
 ${around(i=>'<g transform="rotate('+i*60+')"><path d="M-50-127l-6 5-6-1-3 7-7 1-3 7-6 1-3 5M50-127l6 5 6-1 3 7 7 1 3 7 6 1 3 5" stroke="#ffb35b" stroke-width="2" fill="none"/>'+use('star',.5,68,-116)+'</g>')}
 ${circ(115,'#833e25','none',0,0,4)+circ(115,'url(#jade)',ink,2.5)+circ(111,'none','#ffd078',2)+circ(106,'none','#7cc7a1',1.3)}`;
-function plates(){
- $('wheel').innerHTML=around(j=>group(...pos(j,74),'<g id="dish'+j+'">'+use('china')+(s.c[j]?use(tables[s.n].food[j],1.08):'<g style="color:#9cbbbd">'+use('paw',.86)+'</g>')+(s.c[j]>1?group(14,14,circ(11.6,'#863d25','#fff7d6',1.7)+label('×2',4,12,'white')):'')+'</g>'))+around(i=>'<g transform="rotate('+(30+60*i)+')">'+use('star',.58,0,-91)+'<path d="M0-77v23" stroke="#70b39b" stroke-width="2" stroke-linecap="round"/></g>');
+
+// Generated by generate.cjs
+const campaign = [
+  {"food":"FDSFSD","counts":[1,1,1,1,1,1],"wants":["D","F","D","S","F","S"],"limit":1,"picky":[],"gold":[],"lock":[],"name":"一桌六口","guide":"按住盘子顺时针转一格，猫眼亮了松手"},
+  {"food":"SDDFSF","counts":[1,1,1,1,1,1],"wants":["D","F","F","S","D","S"],"limit":2,"picky":[],"gold":[],"lock":[],"name":"左右开弓","guide":"对准猫咪想吃的菜，松手就开饭"},
+  {"food":"DFSFDS","counts":[1,1,1,1,1,1],"wants":["D","D","S","F","F","S"],"limit":2,"picky":[],"gold":[],"lock":[],"name":"成双成对","guide":"留给下次的菜要能一起对上"},
+  {"food":"DFSSSF","counts":[1,1,1,1,1,1],"wants":["F","S","F","D","S","S"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"恰到好处","guide":"试试分三次把菜吃光"},
+  {"food":"DFFSDS","counts":[1,1,1,1,1,1],"wants":["F","D","D","S","F","S"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"留一手","guide":"先喂最多的猫就能赢吗？"},
+  {"food":"DSFDFF","counts":[2,1,1,1,2,1],"wants":["S","F","D","FF","F","DD"],"limit":2,"picky":[],"gold":[],"lock":[],"name":"再来一口","guide":"×2 有两份，原位再吃请点开饭"},
+  {"food":"FFSSDD","counts":[1,1,1,1,2,2],"wants":["DD","F","F","S","S","DD"],"limit":2,"picky":[],"gold":[],"lock":[],"name":"回头客","guide":"每只猫每次只吃一口"},
+  {"food":"FFDSSD","counts":[1,2,1,2,1,2],"wants":["SS","DD","F","FF","D","S"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"加菜啦","guide":"想吃两口的猫，记得多照顾"},
+  {"food":"FFDSSS","counts":[2,2,1,1,2,2],"wants":["FF","FF","D","SS","S","SS"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"我还要","guide":"优先看看谁还要吃两口"},
+  {"food":"FSSDSF","counts":[2,1,2,1,2,1],"wants":["F","D","SS","FF","SS","S"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"双倍美味","guide":"两份菜也可以分给不同的猫"},
+  {"food":"DSDFSF","counts":[1,1,1,2,2,1],"wants":["S","F","SD","D","F","SF"],"limit":2,"picky":[],"gold":[],"lock":[],"name":"还想再吃","guide":"先吃大圈，再吃小圈"},
+  {"food":"SDFSDF","counts":[1,1,2,2,1,2],"wants":["F","D","SF","FD","S","SF"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"鲜味先来","guide":"先看看第二口需要什么"},
+  {"food":"FSFSSD","counts":[1,1,2,2,2,2],"wants":["SD","FS","SD","F","S","FS"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"换个口味","guide":"别让第二口等太久"},
+  {"food":"FSFDDS","counts":[2,1,2,1,2,2],"wants":["D","DS","F","SF","SF","DF"],"limit":4,"picky":[],"gold":[],"lock":[],"name":"先后有别","guide":"有些菜要留到下次"},
+  {"food":"SFDSFS","counts":[1,2,2,2,2,2],"wants":["FS","S","FS","SD","FD","FS"],"limit":4,"picky":[],"gold":[],"lock":[],"name":"压轴硬菜","guide":"四次吃完十一口，别漏了谁"},
+  {"food":"SFFDDS","counts":[1,1,1,1,1,1],"wants":["S","S","D","F","D","F"],"limit":2,"picky":[1],"gold":[0],"lock":[],"name":"金盘初试","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"SDFSDF","counts":[1,1,2,1,1,1],"wants":["F","S","D","S","F","DF"],"limit":3,"picky":[3],"gold":[0],"lock":[],"name":"特别招待","guide":"普通猫也会吃金盘里的菜"},
+  {"food":"DFSFSD","counts":[1,1,1,2,1,2],"wants":["DS","D","F","SD","F","F"],"limit":3,"picky":[1],"gold":[0],"lock":[],"name":"留给我吧","guide":"金盘上的菜够挑食猫吃吗？"},
+  {"food":"DSFDFS","counts":[2,2,1,1,2,1],"wants":["FS","DS","DS","F","D","F"],"limit":3,"picky":[0],"gold":[4,5],"lock":[],"name":"金盘再来","guide":"留意挑食猫的第二口"},
+  {"food":"DSFDFS","counts":[1,1,2,2,2,2],"wants":["FD","SF","SD","F","D","FS"],"limit":4,"picky":[1,3],"gold":[5,4,2],"lock":[],"name":"贵客满座","guide":"两只挑食猫都要照顾到"},
+  {"food":"SFDFSS","counts":[1,1,1,1,1,1],"wants":["D","S","F","S","F","S"],"limit":2,"picky":[],"gold":[],"lock":[2],"name":"热菜慢上","guide":"锁住的盘子第二次才能吃"},
+  {"food":"SDSFSF","counts":[1,1,1,1,2,2],"wants":["DF","S","S","SF","F","S"],"limit":3,"picky":[],"gold":[],"lock":[3],"name":"等一小会","guide":"先动筷，锁盘才会打开"},
+  {"food":"SFSSFD","counts":[2,2,2,1,1,1],"wants":["F","FS","S","SF","S","DS"],"limit":3,"picky":[],"gold":[],"lock":[3,4],"name":"好菜留后","guide":"两盘菜都会在第二次解锁"},
+  {"food":"SFDDFS","counts":[2,2,2,1,2,1],"wants":["SD","SD","F","F","FD","FS"],"limit":4,"picky":[0],"gold":[0,2],"lock":[5],"name":"分批上桌","guide":"别忘了为挑食猫留金盘"},
+  {"food":"SFSDSF","counts":[1,2,2,2,2,1],"wants":["SD","S","F","SD","FS","SF"],"limit":4,"picky":[4],"gold":[1,2],"lock":[3,0],"name":"慢工细活","guide":"挑食猫只吃金盘，锁盘要等"},
+  {"food":"DFFSSD","counts":[2,2,1,2,2,2],"wants":["DS","FD","SD","DS","F","SF"],"limit":4,"picky":[5],"gold":[3,1],"lock":[2],"name":"满桌鲜味","guide":"金盘和双份菜都安排好了吗？"},
+  {"food":"FSDFDS","counts":[1,2,2,2,2,2],"wants":["SD","FS","DS","D","FS","DF"],"limit":4,"picky":[0],"gold":[1,2],"lock":[5,3],"name":"一口不落","guide":"锁盘等一次，金盘别抢光"},
+  {"food":"FSFDDS","counts":[2,2,1,2,2,2],"wants":["D","SD","SF","DS","SF","FD"],"limit":4,"picky":[0,2],"gold":[3,1,0],"lock":[2],"name":"双客临门","guide":"两只挑食猫都要吃到金盘"},
+  {"food":"DSSFFS","counts":[2,2,2,2,2,1],"wants":["F","DS","FS","DS","SF","SF"],"limit":5,"picky":[5,4],"gold":[2,4,1],"lock":[3,0],"name":"最后一轮","guide":"别让一只猫最后还差两口"},
+  {"food":"DSSFFD","counts":[2,2,2,2,2,2],"wants":["DS","SD","DF","FD","SF","FS"],"limit":5,"picky":[4,5],"gold":[1,4,3],"lock":[2,5],"name":"全员光盘","guide":"六只猫十二口，谁先下筷？"}
+];
+const dailyPool = [
+  {"food":"SFFSDD","counts":[2,1,1,2,1,2],"wants":["SD","S","DS","FD","S","F"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"SFDDFS","counts":[2,2,2,1,2,1],"wants":["F","SD","SF","DF","D","FS"],"limit":4,"picky":[2],"gold":[0,1],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"FSFDSS","counts":[2,2,2,2,1,2],"wants":["FS","FS","SF","SD","D","FS"],"limit":4,"picky":[],"gold":[],"lock":[4,1],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"FDSFSS","counts":[2,2,2,2,2,1],"wants":["FS","F","SD","SF","DS","FS"],"limit":5,"picky":[4,1],"gold":[1,2,3],"lock":[0],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"SSFDFD","counts":[2,1,1,2,2,1],"wants":["SD","FD","DF","S","S","F"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"SSFSFD","counts":[2,1,2,2,2,1],"wants":["SF","S","D","SF","FS","FS"],"limit":4,"picky":[5],"gold":[4,3],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"FDDSSF","counts":[2,2,2,2,2,1],"wants":["D","FD","SD","FS","FS","SD"],"limit":4,"picky":[],"gold":[],"lock":[0,5],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"FFSSSD","counts":[2,2,2,2,1,2],"wants":["FS","FS","S","DF","SD","SF"],"limit":5,"picky":[3,4],"gold":[5,0,3],"lock":[2],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"DSDSFF","counts":[1,1,2,1,2,2],"wants":["D","FD","F","FD","S","SF"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"FDFSDS","counts":[1,2,2,2,1,2],"wants":["DS","DS","F","SF","SD","F"],"limit":4,"picky":[2],"gold":[0],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"DDSFFS","counts":[2,1,2,2,2,2],"wants":["DS","F","FD","FS","SF","DS"],"limit":4,"picky":[],"gold":[],"lock":[0,5],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"SDFFSD","counts":[2,2,2,2,1,2],"wants":["SF","D","SD","FS","DF","FD"],"limit":5,"picky":[5,1],"gold":[3,5],"lock":[0],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"SDSFFD","counts":[1,2,2,1,2,1],"wants":["D","FS","D","FS","SD","F"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"FSDFSS","counts":[2,1,2,2,1,2],"wants":["S","FS","D","SF","FS","FD"],"limit":4,"picky":[3],"gold":[5,3],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"SSDFSF","counts":[2,1,2,2,2,2],"wants":["SD","FS","DS","FS","FS","F"],"limit":4,"picky":[],"gold":[],"lock":[0,5],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"SFDSFS","counts":[1,2,2,2,2,2],"wants":["SF","FS","F","SD","FS","DS"],"limit":5,"picky":[2,1],"gold":[4,1,3],"lock":[2],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"FDSDSF","counts":[1,1,2,2,2,1],"wants":["DS","S","S","DF","SF","D"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"FDFDSS","counts":[1,2,2,2,2,1],"wants":["D","FD","SD","S","FS","FD"],"limit":4,"picky":[4],"gold":[2,4],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"DDFSSF","counts":[2,2,2,1,2,2],"wants":["DS","F","SF","DS","FD","FD"],"limit":4,"picky":[],"gold":[],"lock":[5,0],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"FDSFSD","counts":[2,2,2,2,2,1],"wants":["SF","FD","S","DF","DS","SF"],"limit":5,"picky":[1,5],"gold":[0,1,4],"lock":[3],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"FFSSSD","counts":[1,2,2,1,1,2],"wants":["F","FS","D","FS","S","DS"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"DDSSFF","counts":[2,1,1,2,2,2],"wants":["S","SF","F","SD","FD","FD"],"limit":4,"picky":[1],"gold":[3,4],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"SSDFFS","counts":[2,2,2,2,2,1],"wants":["FD","SF","DS","SF","S","FS"],"limit":4,"picky":[],"gold":[],"lock":[5,1],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"FSDSSF","counts":[2,2,1,2,2,2],"wants":["FS","FS","SD","FS","S","FS"],"limit":5,"picky":[3,5],"gold":[0,4,3],"lock":[5],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"SFDDSF","counts":[1,2,2,2,1,1],"wants":["FD","D","DS","F","DS","F"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"DFDSSF","counts":[1,2,1,2,2,2],"wants":["S","FS","FS","DS","DF","F"],"limit":4,"picky":[5],"gold":[1],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"SDDSFF","counts":[2,1,2,2,2,2],"wants":["SD","SF","SF","FS","FD","D"],"limit":4,"picky":[],"gold":[],"lock":[4,1],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"FSSDFS","counts":[2,2,2,2,2,1],"wants":["FS","DF","DS","S","SF","SF"],"limit":5,"picky":[0,5],"gold":[0,1,2],"lock":[3],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"DSSFFD","counts":[1,2,1,2,2,1],"wants":["S","SF","F","FD","D","SF"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"DFSSFS","counts":[1,2,2,1,2,2],"wants":["F","SF","DS","FS","SF","S"],"limit":4,"picky":[3],"gold":[4,2],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"SDFSFS","counts":[2,2,2,2,2,1],"wants":["SD","SF","S","DF","FS","SF"],"limit":4,"picky":[],"gold":[],"lock":[3,1],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"SDSFDF","counts":[2,2,2,2,1,2],"wants":["SD","FS","DS","FS","DF","F"],"limit":5,"picky":[4,1],"gold":[4,5,2],"lock":[3],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"DFFSDS","counts":[2,2,1,2,1,1],"wants":["F","D","FS","SD","F","SD"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"FFDDSS","counts":[2,2,1,2,1,2],"wants":["SD","SF","SF","FD","F","D"],"limit":4,"picky":[1],"gold":[4,1],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"SSDFFD","counts":[2,2,2,2,1,2],"wants":["FD","DF","S","FS","SD","DS"],"limit":4,"picky":[],"gold":[],"lock":[3,4],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"SDSFFD","counts":[2,2,2,2,1,2],"wants":["DF","DS","SD","F","FS","SD"],"limit":5,"picky":[0,5],"gold":[5,3,0],"lock":[4],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"DSFSSF","counts":[2,1,2,2,1,1],"wants":["F","SF","S","S","FD","SD"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"SDDFFS","counts":[2,2,2,2,1,1],"wants":["F","FD","FS","SD","D","DS"],"limit":4,"picky":[0],"gold":[4],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"DSFSFD","counts":[2,2,2,2,1,2],"wants":["S","FS","DF","DS","DS","DF"],"limit":4,"picky":[],"gold":[],"lock":[5,2],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"SFSFDD","counts":[1,2,2,2,2,2],"wants":["FS","SD","DF","F","FD","DS"],"limit":5,"picky":[4,3],"gold":[1,4],"lock":[5],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"FDDFSS","counts":[1,2,1,2,2,1],"wants":["F","SD","S","F","DS","FD"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"SSFSDF","counts":[1,2,1,2,2,2],"wants":["FS","D","S","DS","SF","SF"],"limit":4,"picky":[5],"gold":[3,2],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"DSDSFF","counts":[2,2,2,2,1,2],"wants":["SF","SD","FD","SD","DF","S"],"limit":4,"picky":[],"gold":[],"lock":[3,4],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"DFSSFD","counts":[2,2,2,2,1,2],"wants":["FD","S","FD","SD","SD","SF"],"limit":5,"picky":[2,1],"gold":[4,5,2],"lock":[0],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"FFDSSD","counts":[1,1,1,2,2,2],"wants":["SD","SF","S","D","FD","S"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"FDDFSS","counts":[2,1,2,2,1,2],"wants":["DS","F","FD","F","FS","SD"],"limit":4,"picky":[0],"gold":[2,5],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"DFFSDS","counts":[2,2,1,2,2,2],"wants":["F","SF","DF","DS","SD","DS"],"limit":4,"picky":[],"gold":[],"lock":[2,5],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"SSFFDD","counts":[2,2,2,2,1,2],"wants":["SF","FD","FS","SD","F","SD"],"limit":5,"picky":[0,5],"gold":[1,3,5],"lock":[0],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"FFSSDD","counts":[2,1,1,2,1,2],"wants":["DF","F","S","S","DS","DF"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"FFSDSD","counts":[2,1,2,2,1,2],"wants":["SD","SF","DF","DF","S","D"],"limit":4,"picky":[5],"gold":[3],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"DFFSDS","counts":[1,2,2,2,2,2],"wants":["D","SD","FS","FS","SF","DF"],"limit":4,"picky":[],"gold":[],"lock":[4,5],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"SDSFSF","counts":[2,2,1,2,2,2],"wants":["FD","SF","FS","FS","S","SD"],"limit":5,"picky":[3,4],"gold":[3,4,2],"lock":[0],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"SSFDDF","counts":[2,2,1,2,1,1],"wants":["FS","F","D","DS","DS","S"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"DDFSFS","counts":[1,2,2,1,2,2],"wants":["FS","FD","F","FS","DS","D"],"limit":4,"picky":[4],"gold":[1,3],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"SSSDFF","counts":[2,1,2,2,2,2],"wants":["FS","SF","FS","DS","D","FS"],"limit":4,"picky":[],"gold":[],"lock":[3,1],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"FDFSSS","counts":[2,2,2,1,2,2],"wants":["S","FS","SF","DS","FD","FS"],"limit":5,"picky":[3,1],"gold":[1,5,0],"lock":[4],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"SSSFFD","counts":[2,2,1,1,2,1],"wants":["S","F","FS","S","FS","SD"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"SFSFDD","counts":[2,2,1,2,1,2],"wants":["SD","FD","FS","DF","F","S"],"limit":4,"picky":[2],"gold":[3,0],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"SFDFSD","counts":[2,1,2,2,2,2],"wants":["DS","SD","SD","F","FD","FS"],"limit":4,"picky":[],"gold":[],"lock":[3,0],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"DFSSFS","counts":[2,2,2,2,2,1],"wants":["SF","DS","DS","FS","FS","F"],"limit":5,"picky":[1,2],"gold":[0,3],"lock":[2],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"SDSFFD","counts":[1,1,1,2,2,2],"wants":["FD","D","D","F","SF","SF"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"SFSDFD","counts":[2,1,2,2,2,1],"wants":["SF","S","S","DS","FD","DF"],"limit":4,"picky":[4],"gold":[1,3],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"FDSFSD","counts":[2,2,2,2,2,1],"wants":["S","FD","FS","DF","DS","SF"],"limit":4,"picky":[],"gold":[],"lock":[4,3],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"SFSSDF","counts":[2,2,1,2,2,2],"wants":["SF","FD","SF","DS","FS","S"],"limit":5,"picky":[0,3],"gold":[0,1,4],"lock":[3],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"SSSFDF","counts":[1,2,2,2,1,1],"wants":["FS","S","SD","F","FS","S"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"SFDDSF","counts":[2,2,2,1,2,1],"wants":["DF","S","SF","DS","FD","S"],"limit":4,"picky":[1],"gold":[4],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"SSFDDF","counts":[1,2,2,2,2,2],"wants":["D","FS","FD","FD","DS","FS"],"limit":4,"picky":[],"gold":[],"lock":[5,1],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"FSDSFD","counts":[2,1,2,2,2,2],"wants":["DS","DF","DS","SF","F","FD"],"limit":5,"picky":[1,2],"gold":[2,4,3],"lock":[1],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"FFSDSS","counts":[2,1,1,1,2,2],"wants":["F","S","SD","FS","S","FS"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"SFSFSD","counts":[2,2,2,2,1,1],"wants":["F","FS","S","SF","SF","SD"],"limit":4,"picky":[2],"gold":[0],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"FSSDDF","counts":[2,2,1,2,2,2],"wants":["DF","D","DF","FS","FS","SD"],"limit":4,"picky":[],"gold":[],"lock":[4,1],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"SDDFSF","counts":[2,2,2,2,2,1],"wants":["D","SD","SF","DS","FD","FS"],"limit":5,"picky":[3,1],"gold":[1,0,2],"lock":[3],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"FSSSDF","counts":[2,2,1,1,2,1],"wants":["F","SD","F","SD","S","SF"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"SDFSFD","counts":[2,2,1,1,2,2],"wants":["F","FD","DS","F","SD","DS"],"limit":4,"picky":[1],"gold":[2,5],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"FSSFDD","counts":[2,2,2,2,1,2],"wants":["SF","D","SD","FS","DF","FS"],"limit":4,"picky":[],"gold":[],"lock":[4,5],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"SFSDFS","counts":[2,2,1,2,2,2],"wants":["SD","SF","FS","S","DF","SF"],"limit":5,"picky":[2,0],"gold":[1,0,3],"lock":[4],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"FFDDSS","counts":[1,1,2,2,1,2],"wants":["S","DF","DF","S","D","SD"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"FDFSSD","counts":[2,2,2,2,1,1],"wants":["F","DS","SF","S","FD","FD"],"limit":4,"picky":[3],"gold":[4],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"FSSFDD","counts":[2,1,2,2,2,2],"wants":["DS","F","FS","FD","FD","DS"],"limit":4,"picky":[],"gold":[],"lock":[4,3],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"FFSSSD","counts":[2,2,2,1,2,2],"wants":["FS","SF","DF","S","DS","FS"],"limit":5,"picky":[3,0],"gold":[2,0,3],"lock":[5],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"},
+  {"food":"DSFFDS","counts":[2,1,1,1,2,2],"wants":["S","D","FD","FS","D","DS"],"limit":3,"picky":[],"gold":[],"lock":[],"name":"今日小宴","guide":"三次吃完，先看谁要吃两口"},
+  {"food":"FDSSSF","counts":[2,2,2,1,2,1],"wants":["D","FS","SF","DS","S","FS"],"limit":4,"picky":[2],"gold":[2,0],"lock":[],"name":"今日金宴","guide":"挑食猫只吃金盘里的菜"},
+  {"food":"FDSSSF","counts":[2,2,2,2,1,2],"wants":["DF","FS","SD","FS","S","FS"],"limit":4,"picky":[],"gold":[],"lock":[3,4],"name":"今日热菜","guide":"锁盘等一次，记得留好菜"},
+  {"food":"SSFDDF","counts":[2,2,2,2,1,2],"wants":["F","SF","SD","FD","DS","FS"],"limit":5,"picky":[4,0],"gold":[4,1,5],"lock":[0],"name":"今日盛宴","guide":"挑食猫只吃金盘，锁盘等一次"}
+];
+
+// r is the absolute clockwise turntable position, in sixths of a turn.
+function mod(n) { return ((n % 6) + 6) % 6; }
+
+function start(n) {
+  const t = tables[n];
+  return {n, w: t.wants.slice(), c: t.counts.slice(), r: 0, m: 0};
 }
-function setAngle(a){
- angle=a;
- $('wheel').setAttribute('transform','rotate('+a+')');
- for(const j of nums)$('dish'+j).setAttribute('transform','rotate('+(-a)+')');
+
+function eligible(state, r) {
+  const t = tables[state.n];
+  return nums.filter(i => {
+    const j = mod(i - r);
+    return state.c[j] > 0 && state.w[i][0] === t.food[j]
+      && (state.m > 0 || !t.lock.includes(j))
+      && (!t.picky.includes(i) || t.gold.includes(j));
+  });
 }
-function face(hit,ate=[]){
- $('cats').innerHTML=around(i=>group(...seat(i),'<g class="'+(ate.includes(i)?'happy':'')+'">'+cat(i,!s.w[i],hit.includes(i))+'</g>'));
- $('orders').innerHTML=around(i=>{
-    const need=s.w[i],on=hit.includes(i),[x,y]=pos(i,133),[nx,ny]=pos(i+.25,137);
-    const link=on?'<g transform="rotate('+i*60+')">'+circ(32.7,'none','#ffec5e',3.6,0,-74)+'<path d="M0 -107v-6" stroke="#ffeb71" fill="none" stroke-width="4" stroke-linecap="round"/></g>':'';
-    const bubble=need?circ(21,'#81361966','none',0,0,2)+circ(21,on?'#ffef84':'#fff9e7',on?'#ffe353':ink,on?3:2.3)+use(need[0],.83)+(on?'<g class="shiny">'+use('star',.85,17,-13)+'</g>':''):circ(15,'#127461','#fff7d6',2)+use('tick');
-    const next=need[1]?group(nx,ny,circ(14.5,'#fff2c6','#763523',1.8)+use(need[1],.59)):'';
-    return link+next+group(x,y,bubble);
- });
+
+function apply(state, r) {
+  const hit = eligible(state, r);
+  if (!hit.length || state.m >= tables[state.n].limit) return {state, events: []};
+  // Resolve against the old snapshot, so each guest takes at most one bite.
+  const next = {n: state.n, w: state.w.slice(), c: state.c.slice(), r: mod(r), m: state.m + 1};
+  const events = hit.map(i => {
+    const j = mod(i - r), item = state.w[i][0];
+    next.c[j]--;
+    next.w[i] = state.w[i].slice(1);
+    return {i, j, item};
+  });
+  return {state: next, events};
 }
-function heading(hit){
- const t=tables[s.n],n=sum(t.counts);
- $('pick').textContent='第 '+(s.n+1)+' 桌 ▾';
- $('steps').innerHTML='还剩 <b>'+(t.limit-s.m)+'</b> 次开饭';
- $('eaten').textContent=(n-sum(s.c))+' / '+n+' 口';
- $('serve').innerHTML=hit.length?'开饭<span>'+hit.length+' 只</span>':'转桌找菜';
- $('undo').disabled=!historyStack.length;
- $('center').innerHTML=circ(37,'#0e5046')+circ(34,'url(#maple)','#673723',2)+circ(30,'url(#laquer)','#fff0b2',1.3)+
- '<path d="M-20-13A24 24 0 0 1 19-14l-6-1m6 1 1-7M20 13A24 24 0 0 1-19 14l6 1m-6-1-1 7" fill="none" stroke="#ffe9a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+label(hit.length?hit.length+' 只':'转我',6,17,'#fffbe1');
- const info=s.w.map((w,i)=>(i+1)+'号猫'+(w?'想吃'+[...w].map(c=>glyphs[c]).join('再吃'):'吃完了')+'，面前是'+(s.c[mod(i-preview)]?glyphs[t.food[mod(i-preview)]]:'空盘')).join('。');
- board.setAttribute('aria-label','从正上方顺时针。'+info);
+
+function clear(s) { return s.w.every(v => !v); }
+
+// All six positions are available on every turn. BFS reaches the largest
+// remaining budget first, so a later visit with fewer turns cannot help.
+function key(s) { return s.n + '|' + s.w.join('/') + '|' + s.c.join('') + '|' + Number(s.m === 0); }
+
+function solve(s) {
+  const seen = new Set([key(s)]), q = [[s, []]], t = tables[s.n];
+  for (let k = 0; k < q.length; k++) {
+    const [cur, path] = q[k];
+    if (clear(cur)) return {path, seen: seen.size};
+    const left = t.limit - cur.m;
+    if (left <= 0 || cur.w.some(w => w.length > left) || cur.c.some(v => v > left)) continue;
+    for (const r of nums) {
+      const {state: a, events} = apply(cur, r);
+      if (!events.length) continue;
+      const h = key(a);
+      if (seen.has(h)) continue;
+      q.push([a, path.concat(r)]);
+      seen.add(h);
+    }
+  }
+  return {path: null, seen: seen.size};
 }
-function draw(message,ate=[]){
- const hit=eligible(s,preview);
- face(hit,ate);heading(hit);$('note').textContent=message||(s.m?'眼睛亮了就能吃，空转不扣次数':tables[s.n].guide);
+
+const tables = [...campaign, ...dailyPool];
+const storeKey = 'cat-banquet-v03';
+const beijingDay = () => new Date(Date.now()+28800000).toISOString().slice(0,10);
+const dailyIndex = date => campaign.length + Math.floor(Date.parse(date+'T00:00:00Z')/86400000)%dailyPool.length;
+const chapterNames = ['开席啦','双份加餐','先后有序','挑食金盘','锁住的菜','满汉全席'];
+const catNames = ['正上方','右上角','右下角','正下方','左下角','左上角'];
+const defaults=()=>({last:0,muted:false,vibrate:false,results:{}});
+let book=defaults(), writable=true, cached='';
+function refreshBook(){
+ if(!writable)return;
+ let raw;
+ try{raw=localStorage.getItem(storeKey)}catch{writable=false;return}
+ if(raw===cached)return;
+ cached=raw;
+ const fresh=defaults();
+ try{
+   const data=JSON.parse(raw);
+   if(Number.isInteger(data?.last)&&campaign[data.last])fresh.last=data.last;
+   fresh.muted=data?.muted===true;fresh.vibrate=data?.vibrate===true;
+   for(const [id,record] of Object.entries(data?.results||{})){
+     if(!/^(L\d{1,2}|D20\d\d-\d\d-\d\d)$/.test(id)||!record||typeof record!=='object'||Array.isArray(record))continue;
+     const clean={};
+     for(const [name,v] of Object.entries(record)){
+       if(/^[a-zA-Z]+$/.test(name)&&Number.isSafeInteger(v)&&v>=0)clean[name]=v;
+     }
+     fresh.results[id]=clean;
+   }
+ }catch{}
+ book=fresh;
 }
-function redraw(msg,ate=[]){
- stopPreview();preview=s.r;plates();setAngle(s.r*60);draw(msg,ate);
+refreshBook();
+function save(){
+ try{cached=JSON.stringify(book);localStorage.setItem(storeKey,cached);writable=true}
+ catch{writable=false}
 }
-function select(r){
- if(r!==preview){preview=r;sound();draw(eligible(s,preview).length?'眼睛亮了就能吃，松手开饭':'没有对上，继续转一转')}
+window.addEventListener('storage',e=>{
+ if(e.key===storeKey||e.key===null){refreshBook();audioButton();heading(eligible(s,preview))}
+});
+function stageId(n,day){return day?'D'+day:'L'+(n+1)}
+const safeLast=()=>Number.isInteger(book.last)&&campaign[book.last]?book.last:0;
+const isValidDate=day=>/^20\d\d-\d\d-\d\d$/.test(day)&&Number.isFinite(Date.parse(day))&&new Date(day).toISOString().slice(0,10)===day;
+function requested(){
+ const params=new URLSearchParams(location.search),stage=Number(params.get('stage')),day=params.get('day');
+ if(day==='today')return {day:beijingDay()};
+ if(isValidDate(day)&&day<=beijingDay())return {day};
+ if(Number.isInteger(stage)&&campaign[stage-1])return {n:stage-1};
+ return {n:safeLast()};
 }
-let turns=[];function stopPreview(){turns.forEach(a=>a.cancel());turns=[]}function showAt(r,msg){
- stopPreview();const from=angle; preview=mod(r);setAngle(preview*60);const diff=(angle-from%360+540)%360-180;if(!reduced&&Math.abs(diff)>1){turns=[$('wheel'),...nums.map(j=>$('dish'+j))].map((g,j)=>g.animate([from,from+diff].map(a=>({transform:'rotate('+(j?-a:a)+'deg)'})),{duration:130+Math.abs(diff)*.38,easing:'ease-out'}))}
- const n=eligible(s,preview).length;
- draw(msg||(n?'这次能喂 '+n+' 只，按「开饭」确认':'这次没对上，再转一格看看'));sound();
+function newRun(){return {hints:0,backs:0,started:false,marked:false,startedAt:performance.now()}}
+const isDaily=()=>!!dateKey;
+let dateKey='',s=start(0),run=newRun(),historyStack=[],hintLevel=0,preview=0,angle=0,busy=false,drag=null;
+const perLevel=()=>book.results[stageId(s.n,dateKey)]??={};
+function count(metric,amount=1){
+ refreshBook();
+ const stats=perLevel();
+ stats[metric]=(Number(stats[metric])||0)+amount;
+ save();
 }
-function locked(){return busy||!!drag||panel.open}
-function rotate(dir){if(!locked())showAt(preview+dir)}
-$('left').onclick=()=>rotate(-1);
-$('right').onclick=()=>rotate(1);
-function pointer(ev){
- const a=board.getBoundingClientRect(),x=ev.clientX-a.x-a.width/2,y=ev.clientY-a.y-a.height/2;
- return {a:Math.atan2(x,-y)*180/Math.PI,d:Math.hypot(x,y)*420/a.width};
+function begin(){
+ if(run.started)return;
+ run.started=true;count('starts');
+ count('beforeFirstActionMs',Math.round(performance.now()-run.startedAt));
 }
-board.onpointerdown=e=>{
- if(locked()||e.button!==0)return;
- const p=pointer(e);if(p.d>163)return;
- stopPreview();board.setPointerCapture(e.pointerId);
- drag={id:e.pointerId,r:preview,a:p.a,x:e.clientX,y:e.clientY,central:p.d<37,move:0};
-};
-board.onpointermove=e=>{
- if(!drag||drag.id!==e.pointerId)return;
- const p=pointer(e),delta=(p.a-drag.a+540)%360-180;
- drag.a=p.a;
- if(drag.central){
-   drag.move=(e.clientX-drag.x)*380/board.clientWidth;
- }else if(p.d>24){drag.move+=delta}
- const value=drag.r*60+drag.move;
- setAngle(value);select(mod(Math.round(value/60)));
-};
-function cancel(){
- if(!drag)return;
- const {r}=drag;drag=null;showAt(r,'已取消这次转动');
+function finish(){
+ if(run.marked)return;
+ run.marked=true;
+ refreshBook();
+ const stats=perLevel();
+ const win=clear(s);
+ if(win){
+   const stars=run.hints?1:run.backs?2:3;
+   stats.stars=Math.max(stats.stars||0,stars);
+   if(!run.hints)stats.unaided=(stats.unaided||0)+1;
+ }
+ const k=win?'wins':'losses';
+ stats[k]=(stats[k]||0)+1;save();
 }
-board.onpointercancel=e=>{if(drag?.id===e.pointerId)cancel()};
-board.onlostpointercapture=board.onpointercancel;
-window.addEventListener('blur',cancel);
-board.onpointerup=e=>{
- if(!drag||drag.id!==e.pointerId)return;
- const d=drag;drag=null;
- if(pointer(e).d>178){showAt(d.r,'已取消这次转动');return}
- if(Math.abs(d.move)<9&&!d.central){showAt(d.r,'按住盘子沿圆桌拖动，松手开饭');return}
- serve();
-};
+const medal=n=>book.results[stageId(n)]?.stars||0;
+const clearedCount=()=>campaign.filter((t,i)=>medal(i)).length;
+function enter(n,day='',msg){
+ if(locked())return;
+ clearMealFX();
+ refreshBook();
+ if(day)n=dailyIndex(day);
+ else book.last=n;
+ dateKey=day;s=start(n);run=newRun();historyStack=[];hintLevel=0;
+ save();syncQuery();
+ redraw(msg);
+}
+function restart(){
+ if(locked())return;
+ count('restarts');enter(s.n,dateKey);
+}
+function nearest(){
+ for(let j=historyStack.length-1;j>=0;j--)if(solve(historyStack[j]).path)return j;
+ return -1;
+}
+function goBack(j){
+ if(locked()||j<0||j>=historyStack.length)return;
+ clearMealFX();
+ const removed=historyStack.length-j;
+ s=historyStack[j];historyStack.length=j;hintLevel=0;
+ run.backs+=removed;
+ if(run.marked){
+    run.marked=false;
+    count('starts');count('retryFromFailure');
+ }
+ count('undoMoves',removed);
+ redraw(removed===1?'已撤回一步，换个位置试试':'回到第 '+(j+1)+' 次开饭前，换个位置试试');
+ sound(350);
+}
+function onHint(){
+ if(locked())return;
+ const path=solve(s).path;
+ if(!path){recover();return}
+ if(!path.length)return;
+ begin();hintLevel++;run.hints++;count('hints');
+ const r=path[0];
+ if(hintLevel===1){
+   const cats=eligible(s,r);
+   const focus=cats.find(i=>s.w[i].length>1)??cats[0];
+   const clue=cats.length===6?'找一个让六只猫同时亮眼的位置':catNames[focus]+'的猫这次要吃'+glyphs[s.w[focus][0]];
+   draw(clue+'，再点可对准');
+ }else{
+   showAt(r,'已对好位置，点「开饭」确认');
+ }
+}
+function syncQuery(){
+ if(location.protocol==='file:')return;
+ const query=dateKey?'?day='+dateKey:s.n?'?stage='+(s.n+1):'';
+ if(location.search!==query)try{history.replaceState(null,'',location.pathname+query)}catch{}
+}
+
+function cat(i,done,ready){
+ const [coat,mark,bib]=[
+  ['#ffb638','#dd641e','#d73530'],['#66607c','#433848','#3cb999'],
+  ['#fff6e5','#ef873b','#fb8844'],['#f8d7a3','#a86345','#4387ac'],
+  ['#b7cede','#6f8aa8','#dd5447'],['#fffefa','#423946','#d92d3c']
+ ][i];
+ const marks=[
+  '<path d="M-13-18l4 8M-1-20v9M10-19l-3 8M-28 1l4 1M28 1l-4 1" fill="none" stroke="'+mark+'" stroke-width="4"/>',
+  '<path d="M-28 11Q-7 13 0-9Q8 13 28 11Q20 23 0 23T-28 11" fill="#fff8df"/><path d="M-18-9l5-2M18-9l-5-2" stroke="white" stroke-width="2.6"/>',
+  '<path fill="#ef914a" d="M-28-9Q-19-23-3-21Q1-2-26-1Z"/><path fill="#50404a" d="M9-20Q24-19 28-7Q13-3 9-20"/>',
+  '<path fill="'+mark+'" d="M-27-10Q-19-17 0-8Q19-17 27-10Q26 8 0 17Q-26 8-27-10"/>',
+  '<path d="M-20-12l6 4M-12-18l5 7M0-20v9M13-18l-5 7M22-11l-8 4M-28 1l4 2M28 1l-4 2" fill="none" stroke="'+mark+'" stroke-width="4"/>',
+  '<path d="M-28-7Q-20-24 9-20Q2-7-28-7M9-20Q22-18 27-8Q13-8 9-20" fill="#423946"/>'
+ ][i];
+ const accents=[
+  '',
+  '<path d="M22-24Q15-15 26-13Q15-8 14-17Q14-23 22-24" fill="#ffe585" stroke="#493344" stroke-width="1.3"/>',
+  '<g transform="translate(3 -23) rotate(9)"><ellipse rx="15" ry="6" fill="#228474" stroke="'+ink+'" stroke-width="2"/><path d="M-7-1l6-2" stroke="#a8dfb9" stroke-width="2"/>'+circ(3.5,'#ff6448',ink,1.5,0,-6)+'</g>',
+  '<g transform="translate(22 -16) rotate(28)"><path d="M0 0Q-14-12-10 6L0 3Q14 13 10-6Z" fill="#ed4e42" stroke="#703126" stroke-width="2"/>'+circ(4,'#ffcb46',ink,1.6)+'</g>',
+  '<g transform="translate(-21 -17)"><path d="M-3-4Q0-14 4-4Q15-4 7 3Q8 12 0 7Q-9 12-7 3Q-15-4-3-4Z" fill="#ff786a" stroke="'+ink+'" stroke-width="2"/>'+circ(3,'#ffdd65',ink,1.5,0,1)+'</g>',
+  '<g transform="translate(-20 -16) rotate(-27)"><path d="M-5 0Q2-9 10 0Q3 8-5 1L-10 4V-4Z" fill="#ff6750" stroke="'+ink+'" stroke-width="1.8"/>'+circ(1,ink,'none',0,5,-1)+'</g>'
+ ][i];
+ const gazeX=[0,-1,-1,0,1,1][i],gazeY=[1,1,-1,-1,-1,1][i];
+ function eye(x){
+  if(done)return group(x,2,'<path d="M-5 0Q0-7 5 0" fill="none" stroke="#422a2d" stroke-width="3.2"/>');
+  const dark=i===1||i===3;
+  return group(x+gazeX,1+gazeY,(dark?'<ellipse rx="'+(ready?8:5.6)+'" ry="'+(ready?8.5:6.6)+'" fill="#ffefb5"/>':'')+
+    '<ellipse rx="'+(ready?6.9:4.2)+'" ry="'+(ready?7.6:5.4)+'" fill="#332032"/>'+
+    (ready?'<path d="M-1-6Q-1-2 4-2Q0-1-1 4Q-2 0-6-2Q-2-2-1-6" fill="#fffde4"/>'+circ(1.4,'#ffdb66','none',0,3.3,3):circ(1.6,'#fffdf0','none',0,-.9,-2)));
+ }
+ const smile=ready?'<path d="M-6 8Q0 23 6 8Z" fill="#803031" stroke="'+ink+'" stroke-width="1.8"/><path d="M-3 12Q0 10 3 12Q0 17-3 12" fill="#ff9f9f"/>':
+  (done?'<path class="cat-tongue" d="M0 9Q3 19 6 10L3 9Z" fill="#ff766d" stroke="#722736" stroke-width="1.3"/>':'')+
+  '<path d="M-6 8Q-4 13 0 7Q4 13 6 8" stroke="#552929" stroke-width="2" fill="none"/>';
+ const paw=x=>group(x,23,'<g class="'+(x*gazeX>0||(!gazeX&&x<0)?'cat-tap':'')+'"><ellipse rx="9.2" ry="6.8" fill="'+coat+'" stroke="'+ink+'" stroke-width="2.2"/><path d="M-2 3v2 M2 3v2" stroke="'+ink+'" stroke-width="1.5"/></g>');
+ const mood=done?'sated':ready?'eager':'waiting';
+ return `<g class="diner ${mood}" style="--cat-phase:${-i*.71}s;--lean-x:${gazeX*2}px;--lean-y:${gazeY*1.4}px;--tilt:${i%2?2:-2}deg" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cy="26" rx="28" ry="6" fill="#97421945"/>
+  <path d="M-22 16Q-22 31 0 31T22 16" fill="${bib}" stroke="${ink}" stroke-width="2.4"/>
+  <g class="cat-head">
+   <path d="M-29-5Q-32-31-25-28L-14-20Q0-24 13-20Q26-33 28-26Q30-16 29-5Q40 22 0 23Q-40 22-29-5Z" stroke="${ink}" stroke-width="2.7" fill="${coat}"/>
+   <path d="M-26-12l1-11 8 6M25-12l-1-11-8 6" fill="#fb8e83"/>${marks}
+   <path d="M-31 4Q-22 20 0 19Q22 20 31 4Q28 22 0 22Q-28 22-31 4" fill="#9f553c" opacity=".16"/>
+   <ellipse cy="10" rx="12" ry="7.8" fill="#fff7df" opacity=".95"/>
+   <path d="M-26 5l-10-2M-26 9l-9 3M26 5l10-2M26 9l9 3" stroke="${ink}" stroke-width="1.8" fill="none"/>
+   <g fill="#fa8379"><ellipse cx="-21" cy="8" rx="5" ry="3"/><ellipse cx="21" cy="8" rx="5" ry="3"/></g>
+   <path d="M-3 4Q0 2 3 4Q0 9-3 4" fill="#672732"/>
+   <g class="cat-face"><g class="${ready||done?'':'cat-blink'}">${eye(-13)}${eye(13)}</g>${smile}</g>
+   <g class="cat-sad">
+    <path d="M-18-4l8-3M18-4l-8-3M-4 12Q0 8 4 12" stroke="${ink}" stroke-width="2" fill="none"/>
+    ${[-13,13].map(x=>circ(5,'#34202e','#fff1ce',1,x,2)+circ(2,'white','none',0,x-1,0)).join('')}
+    <path d="M-17 6Q-25 15-18 15Q-13 15-17 6" fill="#82daf0" stroke="#376886" stroke-width="1.1"/>
+   </g>${accents}
+  </g>
+  ${circ(4.4,'#ffcc4b',ink,1.5,0,25)}<path d="M-1.5 26h3M0 26v2" stroke="${ink}" stroke-width="1.1"/>
+  ${paw(-17)}${paw(17)}
+ </g>`;
+}
+
+// Particles move into the empty gaps beside the seats. No board elements move.
+const dinnerTweens=new Set();
+let dinnerDeadline;
+function endMealTweens(){
+ clearTimeout(dinnerDeadline);
+ for(const a of dinnerTweens)a.cancel();
+ dinnerTweens.clear();
+ document.getElementById('fx').replaceChildren();
+}
+function clearMealFX(){
+ endMealTweens();
+ document.querySelectorAll('#cats [data-sigh]').forEach(el=>el.removeAttribute('data-sigh'));
+}
+
+function mealFX(events,won,lost){
+ clearMealFX();
+ const seats=document.getElementById('cats').children;
+ const node=i=>seats[i]?.querySelector('.diner');
+ if(lost){
+  for(let i=0;i<6;i++){
+   const el=node(i);
+   if(el&&!el.classList.contains('sated'))el.setAttribute('data-sigh','');
+  }
+ }
+ if(reduced||!Element.prototype.animate||!events.length)return;
+ // A WebView can defer animation finish events while the player switches apps.
+ dinnerDeadline=setTimeout(endMealTweens,625);
+ function run(el,frames,duration,delay=0,remove=false){
+  const a=el.animate(frames,{duration,delay,easing:'ease-out',fill:'backwards'});
+  dinnerTweens.add(a);
+  a.onfinish=()=>{dinnerTweens.delete(a);if(remove)el.remove()};
+ }
+ const fx=document.getElementById('fx');
+ function sparkle(x,y,dx,dy,art,delay){
+  const p=document.createElementNS('http://www.w3.org/2000/svg','g');
+  p.innerHTML=art;
+  fx.append(p);
+  run(p,[
+   {transform:`translate(${x}px,${y}px) scale(.3)`,opacity:0},
+   {transform:`translate(${x+dx*.52}px,${y+dy*.62}px) scale(1.07)`,opacity:1,offset:.39},
+   {transform:`translate(${x+dx}px,${y+dy}px) scale(.65) rotate(14deg)`,opacity:0}
+  ],430,delay,true);
+ }
+ const n=events.length;
+ for(let i=0;i<6;i++){
+  const el=node(i);
+  if(!el)continue;
+  if(el.hasAttribute('data-sigh')){
+   run(el,[{transform:'none'},{transform:'translateY(3px) rotate(-5deg)'},{transform:'none'}],540);
+   continue;
+  }
+  if(!events.some(e=>e.i===i)&&!won)continue;
+  const [x,y]=seat(i);
+  const lift=i===0?3:Math.min(8,2+n);
+  run(el,[{transform:'none'},{transform:'scale(1.05,.93)',offset:.19},
+    {transform:`translateY(-${lift}px) scale(.97,1.04)`,offset:.49},{transform:'none'}],320+n*18,i*15);
+  if(lost)continue;
+  const dx=x?-Math.sign(x):1;
+  const dy=i===0?-1:i===3?1:y>0?1:-1;
+  const sy=y+dy*(x?24:2);
+  sparkle(x+dx*26,sy,dx*19,dy*13,use('star',n>=3?.78:.55),i*15);
+  if(n>=2||won){
+   const heart='<path d="M0 7C-17-3-6-11 0-5C6-11 17-3 0 7" fill="#ff715d" stroke="#85301e" stroke-width="1.6"/>';
+   sparkle(x+(x?0:-25),sy,x?5:-22,dy*(x?26:11),heart,70+i*13);
+  }
+  if(n>=4)sparkle(x+dx*22,sy,dx*7,dy*(x?29:23),use('star',.42),105+i*12);
+ }
+ if(!lost&&(n>=5||won)){
+  const count=n===6?24:12;
+  for(let j=0;j<count;j++){
+   const a=(j+.5)*Math.PI*2/count;
+   const confetti='<rect x="-2" y="-4" width="4" height="8" rx="1.4" fill="'+['#ffd360','#fe7550','#fff2b5','#39bea1'][j%4]+'" transform="rotate('+j*37+')"/>';
+   sparkle(Math.cos(a)*33,Math.sin(a)*33,Math.cos(a)*65,Math.sin(a)*65,confetti,(j%6)*23);
+  }
+ }
+}
+
 function animateBite(events){
  $('anim').innerHTML=events.map(({i,item})=>{
    const [x,y]=pos(i,74),[ex,ey]=seat(i);
@@ -319,77 +659,337 @@ function animateBite(events){
   $('bite'+i).animate([{transform:'none'},{transform:'none',offset:.3},{transform:'translate('+(ex-x*.55)+'px,'+(ey-y*.55)+'px) scale(.55)',opacity:.4}],{duration:420,fill:'forwards'});
  }
 }
+
+const mapIcon=icon('<path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/>');
+const dayIcon=icon('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 2v6m8-6v6M3 11h18m-12 5 2 2 4-4"/>');
+const tipIcon=icon('<path fill="#ffd25e" d="M9 17c0-5-4-4-4-9a7 7 0 1 1 14 0c0 5-4 4-4 9Z"/><path d="M10 21h4"/>');
+$('share').innerHTML=icon('<path d="M4 15Q5 8 15 8V3l7 8-7 7v-5Q8 13 4 19Z"/>')+'约战';
+$('records').innerHTML=icon('<path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/>')+'记录';
+const crown='<path d="m-10-6 5 4 5-7 5 7 5-4-2 11H-8Z" fill="#ffcc33" stroke="#753700" stroke-width="2" stroke-linejoin="round"/><circle cy="0" r="2" fill="#c74121"/>';
+const padlock='<g stroke="#482c25" stroke-width="2.2"><path d="M-5 0v-5a5 5 0 1 1 10 0v5" fill="none"/><rect x="-8" y="-3" width="16" height="13" rx="3" fill="#ffebad"/><path d="M0 1v5" stroke-width="3"/></g>';
+const goldPlate=circ(29,'#ffc12d','#703621',2.5)+circ(25,'#ffeba2','#b15714',2)+circ(22,'#fff5c8','#e9a13a',1.7);
+function plates(){
+ const t=tables[s.n];
+ $('wheel').innerHTML=around(j=>{
+    const gold=t.gold.includes(j),cold=s.m===0&&t.lock.includes(j);
+    const dish=gold?goldPlate:use('china');
+    const food=s.c[j]?use(t.food[j],1.08):'<g style="color:#9cbbbd">'+use('paw',.86)+'</g>';
+    const double=s.c[j]>1?group(14,14,circ(11.6,'#863d25','#fff7d6',1.7)+label('×2',4,12,'white')):'';
+    return group(...pos(j,74),'<g id="dish'+j+'">'+dish+food+double+(gold&&s.c[j]?group(-14,-17,crown):'')+(cold?circ(26,'#3a365343')+group(gold?12:-13,-15,padlock):'')+'</g>');
+ })+around(i=>'<g transform="rotate('+(30+60*i)+')">'+use('star',.58,0,-91)+'<path d="M0-77v23" stroke="#70b39b" stroke-width="2" stroke-linecap="round"/></g>');
+}
+function setAngle(a){
+ angle=a;
+ $('wheel').setAttribute('transform','rotate('+a+')');
+ for(const j of nums)$('dish'+j).setAttribute('transform','rotate('+(-a)+')');
+}
+function face(hit,ate=[]){
+ $('cats').innerHTML=around(i=>group(...seat(i),'<g class="'+(ate.includes(i)?'happy':'')+'">'+cat(i,!s.w[i],hit.includes(i))+'</g>'));
+ $('orders').innerHTML=around(i=>{
+    const need=s.w[i],on=hit.includes(i),[x,y]=pos(i,133),[nx,ny]=pos(i+.26,137);
+    const special=tables[s.n].picky.includes(i);
+    const ring=on?'<g transform="rotate('+i*60+')">'+circ(32.4,'none','#ffef63',3.5,0,-74)+'<path d="M0-107v-6" stroke="#ffeb71" stroke-width="4" stroke-linecap="round"/></g>':'';
+    const bubble=need?circ(21.3,on?'#ffef84':'#fff9e7',on?'#ffe353':ink,on?3:2.3)+use(need[0],.83)+(special?group(-12,-14,crown):on?'<g class="shiny">'+use('star',.85,16,-12)+'</g>':''):circ(15,'#127461','#fff7d6',2)+use('tick');
+    const next=need[1]?group(nx,ny,circ(14.5,'#fff2c6','#763523',1.8)+use(need[1],.59)):'';
+    return ring+next+group(x,y,bubble);
+ });
+}
+function heading(hit){
+ const t=tables[s.n],total=sum(t.counts);
+ $('pick').textContent=isDaily()?dateKey.slice(5).replace('-','月')+'日 ▾':'第 '+(s.n+1)+' 桌 ▾';
+ $('pick').setAttribute('aria-label',isDaily()?'每日题详情':'选桌');
+ $('story').innerHTML=mapIcon+'闯关 <small>'+clearedCount()+'/30</small>';
+ $('daily').innerHTML=dayIcon+(isDaily()&&dateKey!==beijingDay()?'往期挑战':'每日一桌')+(book.results['D'+(dateKey||beijingDay())]?.stars?' ✓':'');
+ $('story').setAttribute('aria-pressed',!isDaily());$('daily').setAttribute('aria-pressed',isDaily());
+ $('steps').innerHTML='还剩 <b>'+(t.limit-s.m)+'</b> 次开饭';
+ $('eaten').textContent=(total-sum(s.c))+' / '+total+' 口';
+ $('serve').innerHTML=hit.length?'开饭<span>'+hit.length+' 只</span>':'转桌找菜';
+ $('undo').disabled=!historyStack.length;
+ $('hint').classList.toggle('active',!!hintLevel);
+ $('hint').innerHTML=tipIcon+(hintLevel?'对准':'提示');
+ $('center').innerHTML=circ(37,'#0e5046')+circ(34,'url(#maple)','#673723',2)+circ(30,'url(#laquer)','#fff0b2',1.3)+
+ '<path d="M-20-13A24 24 0 0 1 19-14l-6-1m6 1 1-7M20 13A24 24 0 0 1-19 14l6 1m-6-1-1 7" fill="none" stroke="#ffe9a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+label(hit.length?hit.length+' 只':'转我',6,17,'#fffbe1');
+ const info=s.w.map((w,i)=>{
+  const j=mod(i-preview);
+  return catNames[i]+(t.picky.includes(i)?'挑食猫':'猫')+(w?'想吃'+[...w].map(c=>glyphs[c]).join('再吃'):'吃完了')+'，面前是'+(!s.c[j]?'空盘':(t.gold.includes(j)?'金盘':'')+glyphs[t.food[j]]+s.c[j]+'份'+(!s.m&&t.lock.includes(j)?'已锁':''))
+ }).join('。');
+ board.setAttribute('aria-label',info);
+}
+function guide(){
+ const t=tables[s.n];
+ if(!s.m&&t.picky.length&&t.lock.length)return '皇冠猫只吃金盘，带锁的菜等一轮';
+ if(!s.m&&t.picky.length&&(s.n===15||isDaily()))return '带皇冠的猫只吃带皇冠的金盘';
+ if(!s.m&&t.lock.length&&isDaily())return '第一轮不能吃带锁的菜';
+ if(!s.m)return t.guide;
+ if(eligible(s,s.r).length)return '原位还有猫能吃，点开饭就能夹菜';
+ return '对准大圈里的菜，每只猫一次吃一口';
+}
+function draw(message,ate=[]){
+ const hit=eligible(s,preview);
+ face(hit,ate);heading(hit);$('note').textContent=message||guide();
+}
+function redraw(msg,ate=[]){
+ stopPreview(); preview=s.r;plates();setAngle(s.r*60);draw(msg,ate);
+}
+
+let audioCtx;
+function sound(pitch=480,duration=.065){
+ if(book.muted)return;
+ try{
+   audioCtx??=new (window.AudioContext||window.webkitAudioContext)();
+   const ctx=audioCtx,t=ctx.currentTime,osc=ctx.createOscillator(),g=ctx.createGain();
+   osc.frequency.value=pitch;osc.frequency.exponentialRampToValueAtTime(pitch*.34,t+duration);
+   osc.connect(g);g.connect(ctx.destination);g.gain.value=.083;g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+   osc.start(t);osc.stop(t+duration+.01);
+ }catch{}
+}
+function audioButton(){
+ $('audio').innerHTML=icon('<path d="M3 9v6h4l6 4V5L7 9Z" fill="#fff8df"/>'+(book.muted?'<path d="m17 10 4 4m0-4-4 4"/>':'<path d="M16 9q3 3 0 6m3-9q6 6 0 12"/>'));
+ $('audio').setAttribute('aria-label',book.muted?'打开音效':'关闭音效');
+}
+$('audio').onclick=()=>{refreshBook();book.muted=!book.muted;audioButton();save();sound()};
+audioButton();
+function vibrate(ms){if(book.vibrate&&navigator.vibrate)try{navigator.vibrate(ms)}catch{}}
+function locked(){return busy||!!drag||panel.open}
+let turns=[];
+function stopPreview(){turns.forEach(a=>a.cancel());turns=[]}
+function showAt(r,msg){
+ stopPreview();clearMealFX();
+ const from=angle;preview=mod(r);setAngle(preview*60);
+ const diff=mod((angle-from)/60+3)*60-180;
+ if(!reduced&&Math.abs(diff)>1){
+   turns=[$('wheel'),...nums.map(j=>$('dish'+j))].map((g,j)=>g.animate(
+      [from,from+diff].map(a=>({transform:'rotate('+(j?-a:a)+'deg)'})),
+      {duration:140+Math.abs(diff)*.36,easing:'cubic-bezier(.16,.8,.36,1.08)'}));
+ }
+ const n=eligible(s,preview).length;
+ draw(msg||(n?'这次能喂 '+n+' 只，按「开饭」确认':'没对上，再转一格看看'));
+ if(Math.abs(diff)>1)sound();
+}
+function rotate(dir){if(!locked())showAt(preview+dir)}
+$('left').onclick=()=>rotate(-1);
+$('right').onclick=()=>rotate(1);
+function pointer(ev){
+ const a=board.getBoundingClientRect(),x=ev.clientX-a.x-a.width/2,y=ev.clientY-a.y-a.height/2;
+ return {a:Math.atan2(x,-y)*180/Math.PI,d:Math.hypot(x,y)*420/a.width};
+}
+board.onpointerdown=e=>{
+ if(locked()||e.button!==0||!e.isPrimary)return;
+ const p=pointer(e);if(p.d>163)return;
+ stopPreview();clearMealFX();board.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,r:preview,a:p.a,x:e.clientX,central:p.d<37,move:0};
+};
+function track(e){
+ if(drag?.id!==e.pointerId)return;
+ const p=pointer(e),delta=(p.a-drag.a+540)%360-180;
+ drag.a=p.a;
+ if(drag.central)drag.move=(e.clientX-drag.x)*380/board.clientWidth;
+ else if(p.d>24)drag.move+=delta;
+ const value=drag.r*60+drag.move;
+ setAngle(value);
+ const r=mod(Math.round(value/60));
+ if(r!==preview){
+    preview=r;sound(615,.042);vibrate(6);
+    draw(r===drag.r?'回到起点，松手不扣次数':eligible(s,r).length?'眼睛亮了，松手开饭':'没对上，继续转一转');
+ }
+}
+board.onpointermove=track;
+function cancel(){
+ if(!drag)return;
+ const r=drag.r;drag=null;showAt(r,'已取消，开饭次数不变');
+}
+board.onpointercancel=e=>{if(drag?.id===e.pointerId)cancel()};
+board.onlostpointercapture=board.onpointercancel;
+window.addEventListener('blur',cancel);
+board.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return;
+ if(pointer(e).d>178){cancel();return}
+ track(e);
+ const d=drag;drag=null;
+ if(preview===d.r){
+    if(Math.abs(d.move)>8)count('shortDrags');
+    showAt(d.r,eligible(s,preview).length?'没换位置，想在原位吃请点开饭':'按住盘子转过一格，松手开饭');return;
+ }
+ serve();
+};
 async function serve(){
  if(locked())return;
- stopPreview();const {state,events}=apply(s,preview);
- if(!events.length){setAngle(preview*60);draw('按住盘子拖动，或用左右箭头转桌');return}
+ stopPreview();clearMealFX();
+ const {state,events}=apply(s,preview);
+ if(!events.length){showAt(preview,'没有猫动筷，不扣次数');return}
  busy=true;
- const a=angle,delta=(60*preview-a%360+540)%360-180;
- if(Math.abs(delta)>1&&!reduced)await new Promise(resolve=>{
+ const a=angle,delta=mod((60*preview-a)/60+3)*60-180;
+ if(!reduced&&Math.abs(delta)>1)await new Promise(resolve=>{
    const begin=performance.now();
-   function snap(t){const f=Math.min(1,Math.max(0,(t-begin)/110));setAngle(a+delta*(1-(1-f)**3));if(f<1)requestAnimationFrame(snap);else resolve()}
+   function snap(t){
+    const f=Math.min(1,Math.max(0,(t-begin)/145));
+    setAngle(a+delta*(1+2.35*(f-1)**3+1.35*(f-1)**2));
+    if(f<1)requestAnimationFrame(snap);else resolve();
+   }
    requestAnimationFrame(snap);
  });
- setAngle(60*preview);
- historyStack.push(s);s=state;
- animateBite(events);sound(680,.09);
- await wait(135);plates();sound(320,.12);
+ setAngle(preview*60);
+ begin();historyStack.push(s);s=state;hintLevel=0;
+ count('serves');count('mouths',events.length);
+ animateBite(events);sound(600+events.length*42,.095);
+ await wait(135);plates();sound(295,.13);vibrate(events.length>=4?23:10);
  await wait(290);$('anim').innerHTML='';
- const left=tables[s.n].limit-s.m;
- redraw(clear(s)?'光盘啦！':events.length+' 只开吃！还差 '+sum(s.c)+' 口',events.map(ev=>ev.i));
- if(clear(s)||left===0){
-   await wait(420);busy=false;result();
+ const won=clear(s),lost=!won&&finished();
+ const same=eligible(s,s.r).length;
+ const msg=won?'光盘啦！':lost?'还有 '+sum(s.c)+' 口没吃完':same?'原位能喂 '+same+' 只，点开饭或继续转':s.m===1&&tables[s.n].lock.length?'锁盘打开了，所有菜都能夹啦':'喂到 '+events.length+' 只，还差 '+sum(s.c)+' 口';
+ redraw(msg,events.map(ev=>ev.i));
+ mealFX(events,won,lost);
+ if(won||lost){
+   finish();await wait(670);busy=false;result();
  }else busy=false;
 }
-$('serve').onclick=()=>{if(!locked()){if(eligible(s,preview).length)serve();else showAt(preview+nums.find(r=>eligible(s,mod(preview+r)).length))}};
-function loadLevel(n){
+$('serve').onclick=()=>{
  if(locked())return;
- s=start(n);historyStack=[];redraw();
-}
-$('restart').onclick=()=>loadLevel(s.n);
-function undo(){
- if(locked()||!historyStack.length)return;
- s=historyStack.pop();redraw('已撤回，可以换个方向试试');sound(330);
-}
-$('undo').onclick=undo;
-$('hint').onclick=()=>{
- if(locked())return;
- const {path}=solve(s);
- if(!path){$('note').textContent='剩下的次数不够了，试试撤回上一步';return}
- if(path.length)showAt(path[0],'已转到推荐位置，点「开饭」即可');
+ if(eligible(s,preview).length){serve();return}
+ const diff=nums.find(r=>eligible(s,mod(preview+r)).length);
+ if(diff===undefined){recover();return}
+ showAt(preview+diff);
 };
-function dismiss(){panel.close();if(focusBefore)focusBefore.focus({preventScroll:true})}
-function modal(title,desc,opts,closable=true){
- focusBefore=document.activeElement;
- panel.innerHTML='<h2 id="heading">'+title+'</h2><p>'+desc+'</p>'+opts.map(([str,fn,active])=>'<button class="choice '+(active?'prime':'')+'">'+str+'</button>').join('')+(closable?'<button class="x" aria-label="关闭">×</button>':'');
- panel.querySelectorAll('.choice').forEach((k,i)=>k.onclick=()=>{dismiss();opts[i][1]()});
- if(closable)panel.querySelector('.x').onclick=dismiss;
- panel.oncancel=e=>{e.preventDefault();if(closable)dismiss()};
- panel.showModal();
- (panel.querySelector('.prime')||panel.querySelector('button')).focus({preventScroll:true});
+$('undo').onclick=()=>goBack(historyStack.length-1);
+$('restart').onclick=restart;$('hint').onclick=onHint;
+// Some touch browsers suppress the first synthesized click after spinning.
+// Keep native mouse/keyboard clicks and handle stationary toolbar taps once.
+for(const button of document.querySelectorAll('main button')){
+ let touch=null;
+ button.addEventListener('touchstart',e=>{
+   touch=e.touches.length===1&&!busy&&!drag?e.touches[0]:null;
+ },{passive:true});
+ button.addEventListener('touchcancel',()=>{touch=null});
+ button.addEventListener('touchend',e=>{
+   const start=touch, end=e.changedTouches[0];touch=null;
+   if(!start||!end||start.identifier!==end.identifier||!e.cancelable)return;
+   if(Math.hypot(start.clientX-end.clientX,start.clientY-end.clientY)>12)return;
+   if(!button.contains(document.elementFromPoint(end.clientX,end.clientY)))return;
+   e.preventDefault();
+   button.click();
+ },{passive:false});
 }
-function result(){
- const won=clear(s),last=s.n===tables.length-1;
- const text=won?(last?'最后这桌只有一种四步解，你找到了！':'用 '+s.m+' 次开饭，吃完了 '+sum(tables[s.n].counts)+' 口。'+(s.n===0?'下一桌要分两次上菜。':'')):'还差 '+sum(s.c)+' 口。可以撤回最后一次，或者从头找一条新路线。';
- modal(won?(last?'压轴桌，光盘！':'全桌吃饱啦！'):'还有猫在等菜',text,
- [[won?(last?'再玩第一桌':'下一桌'):'撤回一步',won?()=>loadLevel((s.n+1)%tables.length):undo,true],['重玩本桌',()=>loadLevel(s.n)],['选桌',pick]],false);
-}
-function pick(){
- if(locked())return;
- modal('今天吃哪桌？','随时可以挑战压轴桌。换桌会重置当前进度。',tables.map((t,n)=>[(n+1)+'　'+t.name+'　·　'+t.limit+' 次',()=>loadLevel(n),n===s.n]).concat(clear(s)||s.m>=tables[s.n].limit?[['返回结算',result]]:[]),!clear(s)&&s.m<tables[s.n].limit);
-}
-$('pick').onclick=pick;
-$('help').onclick=()=>{
- if(locked())return;
- modal('转桌小窍门','<b>看气泡</b>　大圈是现在想吃的菜，小圈是下一口。盘子上的 ×2 代表两份。<br><b>转圆桌</b>　按住盘子画圈，松手开饭。正对想吃的菜时，猫眼会亮起来，每只猫一次只吃一口。<br><b>想慢慢看？</b>　点左右箭头预览，再点开饭。没有猫动筷就不扣次数。<br><b>键盘</b>　方向键转桌，空格开饭，Z 撤回。',[['知道了',()=>{},true]]);
-};
 window.addEventListener('keydown',e=>{
  if(panel.open||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='Escape'){cancel();return}
  if(locked())return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();rotate(e.key==='ArrowRight'?1:-1)}
- else if(e.key===' '){e.preventDefault();if(!e.repeat)serve()}
- else if(e.key.toLowerCase()==='z')undo();
+ else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)$('serve').click()}
+ else if(e.key.toLowerCase()==='z')goBack(historyStack.length-1);
 });
-redraw();
+
+function closePanel(){panel.close()}
+function modal(title,body,actions=[],back=closePanel){
+ if(panel.open)panel.close();
+ panel.innerHTML='<h2 id="heading">'+title+'</h2>'+body+
+ actions.map(([caption,fn,kind])=>'<button class="choice '+(kind||'')+'">'+caption+'</button>').join('')+
+ (back?'<button class="x" aria-label="关闭">×</button>':'');
+ panel.querySelectorAll('.choice').forEach((b,i)=>b.onclick=()=>{closePanel();actions[i][1]()});
+ const leave=()=>{if(back){closePanel();if(back!==closePanel)back()}};
+ if(back)panel.querySelector('.x').onclick=leave;
+ panel.oncancel=e=>{e.preventDefault();leave()};
+ panel.showModal();
+ (panel.querySelector('.prime')||panel.querySelector('.x')||panel.querySelector('button'))?.focus({preventScroll:true});
+ panel.scrollTop=0;
+}
+const titleOf=()=>isDaily()?dateKey+' 每日一桌':'第 '+(s.n+1)+' 桌 · '+tables[s.n].name;
+const finished=()=>clear(s)||s.m>=tables[s.n].limit||!nums.some(r=>eligible(s,r).length);
+function pick(){
+ if(locked())return;
+ let content='<small>绿底已通关，金底无提示无撤回。换桌会重新开局。</small>';
+ chapterNames.forEach((name,index)=>{
+  content+='<h3>'+name+'</h3><div class="nums">';
+  for(let i=index*5;i<index*5+5;i++){
+    const rating=medal(i);
+    content+='<button data-table="'+i+'" aria-label="第'+(i+1)+'桌 '+campaign[i].name+'" class="'+(s.n===i?'selected ':'')+(rating===3?'clean':rating?'done':'')+'">'+(i+1)+(rating?'<sup>'+(rating===3?'★':'✓')+'</sup>':'')+'</button>';
+  }
+  content+='</div>';
+ });
+ modal('闯关 · '+clearedCount()+' / 30',content,[],finished()?result:closePanel);
+ panel.querySelectorAll('[data-table]').forEach(btn=>btn.onclick=()=>{
+   closePanel();const n=Number(btn.dataset.table);
+   if(n!==s.n||finished())enter(n);
+ });
+}
+function dailyDetails(){
+ const today=beijingDay(),d=dateKey||today,t=tables[dailyIndex(d)],stats=book.results['D'+d];
+ const actions=[];
+ if(!isDaily()||d!==today)actions.push(['挑战今天的题',()=>enter(null,today),'prime']);
+ if(isDaily())actions.push(['继续本桌',()=>{},'prime'],['约朋友来挑战',()=>share(false)]);
+ modal('每日一桌','<div class="seal">'+d+' · '+t.limit+' 次开饭</div><p>每天北京时间零点换题，所有人面对同一桌菜。'+(t.picky.length?'皇冠猫只吃金盘。':'')+(t.lock.length?'带锁的菜等第一轮结束才能吃。':'')+'</p><small>'+(stats?.stars?'这台设备已通关'+(stats.stars===3?'，未用提示和撤回':''):'本机还未通关')+'</small>',actions);
+}
+$('pick').onclick=()=>{if(!locked())isDaily()?dailyDetails():pick()};
+$('daily').onclick=()=>{if(!locked())isDaily()?dailyDetails():enter(null,beijingDay())};
+$('story').onclick=()=>{if(!locked())isDaily()?enter(safeLast()):pick()};
+function explanation(){
+ if(!nums.some(r=>eligible(s,r).length))return '金盘里的菜已不够，皇冠猫没法再动筷了。试试把金盘留给它。';
+ const hungry=s.w.findIndex(w=>w.length>tables[s.n].limit-s.m+1);
+ if(hungry>=0&&finished())return catNames[hungry]+'的猫还差两口，一次只能吃一口。';
+ const last=historyStack.at(-1);
+ if(finished()&&last?.w.some(w=>w.length>1))return catNames[last.w.findIndex(w=>w.length>1)]+'的猫在最后一次之前还差两口。试试早点喂它。';
+ if(finished()&&last?.c.includes(2))return '最后一次之前有一盘还剩两份，一次只能夹走一份。';
+ if(s.w.some((w,i)=>w&&tables[s.n].picky.includes(i)&&!tables[s.n].gold.some(j=>s.c[j]&&tables[s.n].food[j]===w[0])))return '皇冠猫想吃的菜没了，记得给它留一份金盘菜。';
+ return '还剩 '+sum(s.c)+' 口，试试换一个上菜顺序。';
+}
+function recover(){
+ const j=nearest();
+ if(j<0){modal('换个开局试试','<p>这桌暂时找不到解。</p>',[['重新开席',restart,'prime']]);return}
+ const n=historyStack.length-j;
+ const actions=[['退回第 '+(j+1)+' 次开饭前',()=>goBack(j),'prime']];
+ if(n>1)actions.push(['只撤回一步',()=>goBack(s.m-1)]);
+ if(j>0)actions.push(['重玩本桌',restart]);
+ actions.push(['换一桌',pick,'soft']);
+ modal(finished()?'还差 '+sum(s.c)+' 口！':'剩下的次数不够了',
+ '<p>'+explanation()+'</p><small>第 '+(j+1)+' 次开饭后就来不及了。退回 '+n+' 步，还有机会清盘。</small>',actions,finished()?null:closePanel);
+}
+function result(){
+ if(!clear(s)){recover();return}
+ const grade=run.hints?'提示通关':run.backs?'独立通关':'完美光盘';
+ const last=s.n===campaign.length-1;
+ const backTo=campaign.findIndex((_,i)=>!medal(i));
+ const body='<div class="seal">'+titleOf()+' · '+grade+'</div><div class="pstats"><span><b>'+s.m+'</b>次开饭</span><span><b>'+run.hints+'</b>次提示</span><span><b>'+run.backs+'</b>步撤回</span></div><small>'+(isDaily()?'北京时间零点更新。'+(writable?'本桌战绩保存在本机。':'本次战绩仅在此页面有效。'):'已通关 '+clearedCount()+' / 30 桌'+(run.hints?'，试试不看提示再来一局。':'。'))+'</small>';
+ const next=isDaily()?['继续闯关',()=>enter(backTo<0?safeLast():backTo),'prime']:!last?['下一桌',()=>enter(s.n+1),'prime']:backTo>=0?['去第 '+(backTo+1)+' 桌补星',()=>enter(backTo),'prime']:['挑战每日一桌',()=>enter(null,beijingDay()),'prime'];
+ modal(isDaily()?(dateKey===beijingDay()?'今日挑战成功！':'往期挑战成功！'):clearedCount()===30&&last?'三十桌全通！':'全桌吃饱啦！',body,[next,['发起同桌挑战',()=>share(true)],['重玩本桌',restart],['选桌',pick,'soft']],null);
+}
+function share(after=false){
+ const link='https://yifanglab.github.io/cat-banquet/?'+(isDaily()?'day='+dateKey:'stage='+(s.n+1));
+ const text='《谁在转桌！》'+titleOf()+'\n'+(after?'我的战绩：开饭 '+s.m+' 次，提示 '+run.hints+' 次，撤回 '+run.backs+' 步。\n':'')+
+ '六只猫，'+tables[s.n].limit+' 次开饭，你能让它们都吃饱吗？\n'+link;
+ count('shareOpens');
+ modal('同桌挑战','<p>发给朋友，从同一桌的开局开始挑战。</p><textarea id="invite" aria-label="挑战文案" readonly></textarea><small id="copyMsg" role="status">复制后可自行发送，不含答案。</small><button id="copy" class="prime choiceCopy">复制挑战链接和文案</button>',[],after?result:closePanel);
+ const area=$('invite'),message=$('copyMsg');
+ area.value=text;
+ const copy=$('copy');copy.className='choice prime';
+ copy.onclick=async()=>{
+   let ok=false;
+   try{await navigator.clipboard.writeText(text);ok=true}catch{
+      area.focus();area.select();try{ok=document.execCommand('copy')}catch{}
+   }
+   if(ok)count('copies');
+   message.textContent=ok?'已复制，可粘贴给朋友':'请长按选中文字，手动复制';
+ };
+}
+$('share').onclick=()=>{if(!locked())share()};
+function records(){
+ const totals=field=>sum(Object.values(book.results).map(v=>Number(v?.[field])||0));
+ const content='<div class="pstats"><span><b>'+clearedCount()+'</b>闯关桌数</span><span><b>'+campaign.filter((_,i)=>medal(i)===3).length+'</b>完美光盘</span><span><b>'+Object.keys(book.results).filter(k=>k.startsWith('D')&&book.results[k].stars).length+'</b>每日通关</span></div>'+
+ '<p>共开局 '+totals('starts')+' 次，通关 '+totals('wins')+' 次，其中 '+totals('unaided')+' 次没用提示。<br>累计撤回 '+totals('undoMoves')+' 步，提示 '+totals('hints')+' 次。</p>'+
+ '<small>'+(writable?'进度和各桌统计只在本机保存。':'浏览器未允许存储，记录只在当前页面有效。')+'开局按首次有效开饭或提示计，失败后回退重试另计一次。导出文件不含身份信息。游戏不上传试玩记录。</small>';
+ const entries=[['导出试玩记录',downloadStats,'prime']];
+ if(navigator.vibrate)entries.push([book.vibrate?'关闭振动':'开启振动',()=>{refreshBook();book.vibrate=!book.vibrate;save();vibrate(20);records()}]);
+ entries.push(['清除本机记录',()=>modal('清除本机记录？','<p>将清除本机通关成绩、统计与设置，从第一桌重新开始。</p>',[['保留记录',records,'prime'],['确认清除',()=>{book=defaults();save();audioButton();enter(0)}]],records),'soft']);
+ modal('我的记录',content,entries);
+}
+function downloadStats(){
+ const blob=new Blob([JSON.stringify({version:'0.3',results:book.results},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='谁在转桌-试玩记录-'+beijingDay()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),15000);
+}
+$('records').onclick=()=>{if(!locked())records()};
+$('help').onclick=()=>{
+ if(locked())return;
+ modal('转桌小窍门','<p><b>先看大圈</b>　每只猫每次只吃一口，吃完大圈里的菜再吃小圈。×2 是双份。<br><b>拖动盘子</b>　转到新位置松手就开饭。用左右键预览，按开饭确认，也能在原位吃。<br><b>皇冠和锁</b>　皇冠猫只吃金盘。普通猫也能吃金盘。锁盘在第一次开饭后打开。<br><b>提示</b>　点一次给线索，再点对准。没用提示和撤回就能拿金星。</p><small>V0.3 · 方向键预览，Z 撤回。切换关卡会重开。</small>',[['知道了',()=>{},'prime']]);
+};
+const incoming=requested();
+enter(incoming.n,incoming.day);
 </script></body></html>
